@@ -38,9 +38,9 @@ const PROJECTS = {
     id: 'plant',
     title: 'Plant Care Website',
     description:
-      'A botanical API-integrated site that launched a small business. Provides care guides, watering reminders, and plant identification — built entirely with Claude Code.',
-    tech: ['React', 'Botanical API', 'Claude Code', 'Tailwind CSS'],
-    link: null,
+      'A handcrafted HTML site built to help launch a small business. Built the technical foundation while the founder and her mom brought the kokedama craft to life — this project gave the team the confidence to officially launch.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Claude Code'],
+    link: 'https://better-planet-inspo-site.vercel.app',
     comingSoon: false,
     visitLabel: 'Visit Project',
   },
