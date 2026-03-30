@@ -660,26 +660,26 @@ function BedroomScene({ onSelect, avatarPhase }) {
       <rect x="146" y="246" width="14" height="13" rx="3" fill="#c8e8d0" opacity="0.7" />
 
       {/* === DESK === */}
-      <rect x="290" y="382" width="350" height="20" rx="7" fill="#d8a870" />
-      <rect x="300" y="400" width="20" height="90" rx="6" fill="#c89050" />
-      <rect x="605" y="400" width="20" height="90" rx="6" fill="#c89050" />
-      <rect x="298" y="400" width="328" height="12" rx="4" fill="#b88040" opacity="0.4" />
+      <rect x="325" y="382" width="350" height="20" rx="7" fill="#d8a870" />
+      <rect x="335" y="400" width="20" height="90" rx="6" fill="#c89050" />
+      <rect x="640" y="400" width="20" height="90" rx="6" fill="#c89050" />
+      <rect x="333" y="400" width="328" height="12" rx="4" fill="#b88040" opacity="0.4" />
       {/* Pencil cup */}
-      <rect x="558" y="358" width="30" height="27" rx="5" fill="#e8c078" />
-      <line x1="565" y1="358" x2="563" y2="340" stroke="#d06040" strokeWidth="3.5" strokeLinecap="round" />
-      <line x1="573" y1="358" x2="572" y2="338" stroke="#f8f8e8" strokeWidth="3.5" strokeLinecap="round" />
-      <line x1="581" y1="358" x2="582" y2="341" stroke="#4080c0" strokeWidth="3.5" strokeLinecap="round" />
+      <rect x="593" y="358" width="30" height="27" rx="5" fill="#e8c078" />
+      <line x1="600" y1="358" x2="598" y2="340" stroke="#d06040" strokeWidth="3.5" strokeLinecap="round" />
+      <line x1="608" y1="358" x2="607" y2="338" stroke="#f8f8e8" strokeWidth="3.5" strokeLinecap="round" />
+      <line x1="616" y1="358" x2="617" y2="341" stroke="#4080c0" strokeWidth="3.5" strokeLinecap="round" />
       {/* Notebook */}
-      <rect x="312" y="366" width="58" height="20" rx="3" fill="#f8b8b8" transform="rotate(-3 312 366)" />
-      <line x1="318" y1="373" x2="363" y2="370" stroke="#e09090" strokeWidth="1.3" />
-      <line x1="318" y1="379" x2="363" y2="376" stroke="#e09090" strokeWidth="1.3" />
+      <rect x="347" y="366" width="58" height="20" rx="3" fill="#f8b8b8" transform="rotate(-3 347 366)" />
+      <line x1="353" y1="373" x2="398" y2="370" stroke="#e09090" strokeWidth="1.3" />
+      <line x1="353" y1="379" x2="398" y2="376" stroke="#e09090" strokeWidth="1.3" />
       {/* Coffee mug */}
-      <rect x="398" y="355" width="28" height="30" rx="5" fill="#b87850" />
-      <path d="M426,363 Q438,363 438,374 Q438,385 426,385" stroke="#a86840" strokeWidth="3.5" fill="none" strokeLinecap="round" />
-      <rect x="401" y="348" width="22" height="10" rx="3" fill="#e8d8c0" opacity="0.65" />
-      <motion.path d="M406,348 Q409,340 406,334" stroke="#d8cfc0" strokeWidth="2" fill="none" strokeLinecap="round"
+      <rect x="433" y="355" width="28" height="30" rx="5" fill="#b87850" />
+      <path d="M461,363 Q473,363 473,374 Q473,385 461,385" stroke="#a86840" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+      <rect x="436" y="348" width="22" height="10" rx="3" fill="#e8d8c0" opacity="0.65" />
+      <motion.path d="M441,348 Q444,340 441,334" stroke="#d8cfc0" strokeWidth="2" fill="none" strokeLinecap="round"
         animate={{ opacity:[0.2,0.7,0.2] }} transition={{ duration:2.2, repeat:Infinity }} />
-      <motion.path d="M414,346 Q417,338 414,332" stroke="#d8cfc0" strokeWidth="2" fill="none" strokeLinecap="round"
+      <motion.path d="M449,346 Q452,338 449,332" stroke="#d8cfc0" strokeWidth="2" fill="none" strokeLinecap="round"
         animate={{ opacity:[0.6,0.2,0.6] }} transition={{ duration:2.2, repeat:Infinity, delay:0.6 }} />
 
       {/* === LAPTOP (About Me) === */}
@@ -784,7 +784,7 @@ function BedroomScene({ onSelect, avatarPhase }) {
 
       {/* === AVATAR === */}
       <motion.g
-        animate={{ x: avatarPhase === 'welcome' ? 465 : 590, y: avatarPhase === 'welcome' ? 258 : 285 }}
+        animate={{ x: avatarPhase === 'welcome' ? 465 : 480, y: avatarPhase === 'welcome' ? 258 : 490 }}
         transition={{ type: 'spring', damping: 16, stiffness: 100 }}
       >
         <g transform="scale(1.9)">
