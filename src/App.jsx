@@ -26,19 +26,23 @@ const PROJECTS = {
   },
   laptop: {
     id: 'laptop',
-    title: 'Trading AI Research Tool',
+    title: 'Get to Know Me',
     description:
-      'An LLM-powered agentic research assistant built at Beehive Investments. Uses RAG pipelines to surface relevant market insights and synthesize investment research at scale.',
-    tech: ['Python', 'RAG Pipelines', 'OpenAI API', 'Claude API', 'FastAPI'],
+      'Hi, I am Alaina, a May 2026 graduate with a passion for AI, automation, and building things that actually work. I taught myself Python, RAG pipelines, and LLM development while finishing my degree and I have not stopped building since. I am drawn to roles where I can work across both the technical and human side of a product, whether that is solutions engineering, AI implementation, or product analytics. Outside of building I love skincare, wellness, traveling, trying new foods, and anything that sits at the crossroads of science and creativity.',
+    tech: [],
     link: null,
     comingSoon: false,
-    visitLabel: 'Private Project',
+    visitLabel: null,
+    links: [
+      { label: 'View Resume', url: 'https://drive.google.com/file/d/1sHrqJmbln19lvcUNZ0y0FLnOw90kQkiq/view?usp=sharing' },
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/alaina-griffiths/' },
+    ],
   },
   plant: {
     id: 'plant',
     title: 'Plant Care Website',
     description:
-      'A handcrafted HTML site built to help launch a small business. Built the technical foundation while the founder and her mom brought the kokedama craft to life — this project gave the team the confidence to officially launch.',
+      'A handcrafted HTML site built to help launch a small business. Built the technical foundation while the founder and her mom brought the kokedama craft to life, giving the team the confidence to officially launch.',
     tech: ['HTML', 'CSS', 'JavaScript', 'Claude Code'],
     link: 'https://better-planet-inspo-site.vercel.app',
     comingSoon: false,
@@ -64,6 +68,18 @@ const PROJECTS = {
     comingSoon: false,
     visitLabel: 'Visit Project',
   },
+  filingcabinet: {
+    id: 'filingcabinet',
+    title: 'Trading AI Research Tool',
+    description:
+      'An LLM-powered agentic research assistant built at Beehive Investments. Designed RAG pipelines to surface real-time market insights and synthesize investment research at scale using Python, ChromaDB, and the Claude and OpenAI APIs.',
+    disclaimer:
+      'Note: This project was independently developed using publicly available tools and APIs. No proprietary company data was used or reproduced.',
+    tech: ['Python', 'RAG Pipelines', 'OpenAI API', 'Claude API', 'ChromaDB', 'FastAPI'],
+    link: null,
+    comingSoon: false,
+    visitLabel: 'Private Project',
+  },
 }
 
 const TAG_COLORS = [
@@ -85,10 +101,11 @@ function tagColor(tag, i) {
 const EMOJI = {
   vanity: '🪞',
   bookshelf: '📚',
-  laptop: '💻',
+  laptop: '👋',
   plant: '🌿',
   record: '🎵',
   medicine: '💊',
+  filingcabinet: '🗂️',
 }
 
 // ─── Project Card ─────────────────────────────────────────────────────────────
@@ -134,17 +151,39 @@ function ProjectCard({ project, onClose }) {
         >
           {project.title}
         </h2>
-        <p style={{ color: '#8b6a3a', fontSize: '0.875rem', lineHeight: 1.65 }} className="mb-4">
+        <p style={{ color: '#8b6a3a', fontSize: '0.875rem', lineHeight: 1.65 }} className="mb-3">
           {project.description}
         </p>
-        <div className="flex flex-wrap gap-1.5 mb-5">
-          {project.tech.map((tag, i) => (
-            <span key={tag} className={`text-xs font-semibold px-2.5 py-1 rounded-full ${tagColor(tag, i)}`}>
-              {tag}
-            </span>
-          ))}
-        </div>
-        {project.comingSoon ? (
+        {project.disclaimer && (
+          <p style={{ color: '#a08868', fontSize: '0.75rem', lineHeight: 1.6, fontStyle: 'italic' }} className="mb-3">
+            {project.disclaimer}
+          </p>
+        )}
+        {project.tech.length > 0 && (
+          <div className="flex flex-wrap gap-1.5 mb-5">
+            {project.tech.map((tag, i) => (
+              <span key={tag} className={`text-xs font-semibold px-2.5 py-1 rounded-full ${tagColor(tag, i)}`}>
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
+        {project.links ? (
+          <div className="flex gap-2 mt-1">
+            {project.links.map((lnk) => (
+              <a
+                key={lnk.label}
+                href={lnk.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 py-2.5 rounded-xl font-semibold text-sm text-center transition-all hover:scale-[1.02] block"
+                style={{ background: 'linear-gradient(135deg,#f4c04a,#e8a030)', color: 'white', boxShadow: '0 2px 12px #f4c04a55' }}
+              >
+                {lnk.label} →
+              </a>
+            ))}
+          </div>
+        ) : project.comingSoon ? (
           <button
             disabled
             className="w-full py-2.5 rounded-xl font-semibold text-sm cursor-not-allowed"
@@ -401,10 +440,14 @@ function BedroomScene({ onSelect, avatarPhase }) {
           <stop offset="40%" stopColor="#f8f0ff" stopOpacity="0.5" />
           <stop offset="100%" stopColor="#fff8e8" stopOpacity="0.3" />
         </linearGradient>
-        <radialGradient id="screenGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#90c8ff" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="#90c8ff" stopOpacity="0" />
+        <radialGradient id="laptopGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#ffb8d0" stopOpacity="0.6" />
+          <stop offset="100%" stopColor="#ffb8d0" stopOpacity="0" />
         </radialGradient>
+        <linearGradient id="cozyScreenGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#fff0f5" />
+          <stop offset="100%" stopColor="#fde8d8" />
+        </linearGradient>
       </defs>
 
       {/* === WALL === */}
@@ -607,38 +650,38 @@ function BedroomScene({ onSelect, avatarPhase }) {
       <motion.path d="M414,346 Q417,338 414,332" stroke="#d8cfc0" strokeWidth="2" fill="none" strokeLinecap="round"
         animate={{ opacity:[0.6,0.2,0.6] }} transition={{ duration:2.2, repeat:Infinity, delay:0.6 }} />
 
-      {/* === LAPTOP === */}
-      <ClickableObj id="laptop" onSelect={onSelect} isComingSoon={false} glowColor="#78b8ff">
-        {/* Screen glow */}
-        <motion.ellipse cx="460" cy="355" rx="95" ry="50" fill="url(#screenGlow)"
-          animate={{ opacity:[0.25,0.55,0.25] }} transition={{ duration:3.5, repeat:Infinity }} />
-        {/* Laptop base */}
-        <rect x="407" y="380" width="136" height="12" rx="4" fill="#c8c8d0" />
-        <rect x="400" y="389" width="150" height="7" rx="3.5" fill="#b8b8c0" />
-        {/* Screen */}
-        <rect x="416" y="298" width="118" height="85" rx="7" fill="#2c2c3c" />
-        <rect x="422" y="304" width="106" height="74" rx="5" fill="#16162a" />
-        {/* Code lines */}
-        <rect x="428" y="311" width="64" height="4.5" rx="1.5" fill="#4ec9f0" opacity="0.85" />
-        <rect x="428" y="320" width="48" height="3.5" rx="1.5" fill="#a8d8a0" opacity="0.75" />
-        <rect x="433" y="327" width="58" height="3.5" rx="1.5" fill="#ffd580" opacity="0.75" />
-        <rect x="433" y="334" width="42" height="3.5" rx="1.5" fill="#a8d8a0" opacity="0.75" />
-        <rect x="428" y="341" width="54" height="3.5" rx="1.5" fill="#4ec9f0" opacity="0.85" />
-        <rect x="433" y="348" width="38" height="3.5" rx="1.5" fill="#f48fb1" opacity="0.75" />
-        <rect x="428" y="355" width="50" height="3.5" rx="1.5" fill="#ffd580" opacity="0.75" />
-        <rect x="428" y="362" width="30" height="3.5" rx="1.5" fill="#a8d8a0" opacity="0.75" />
-        {/* Cursor blink */}
-        <motion.rect x="460" y="362" width="2.5" height="9" fill="#4ec9f0"
-          animate={{ opacity:[1,0,1] }} transition={{ duration:1.1, repeat:Infinity }} />
-        {/* Logo */}
-        <circle cx="475" cy="293" r="5" fill="#c8c8c8" opacity="0.35" />
+      {/* === LAPTOP (About Me) === */}
+      <ClickableObj id="laptop" onSelect={onSelect} isComingSoon={false} glowColor="#ffb0d0">
+        {/* Warm pink glow */}
+        <motion.ellipse cx="460" cy="355" rx="95" ry="50" fill="url(#laptopGlow)"
+          animate={{ opacity:[0.2,0.5,0.2] }} transition={{ duration:3.5, repeat:Infinity }} />
+        {/* Laptop base — warm cream */}
+        <rect x="407" y="380" width="136" height="12" rx="4" fill="#e8c8a0" />
+        <rect x="400" y="389" width="150" height="7" rx="3.5" fill="#d8b890" />
+        {/* Screen housing — warm rose */}
+        <rect x="416" y="298" width="118" height="85" rx="7" fill="#e8b8a8" />
+        {/* Screen bezel */}
+        <rect x="422" y="304" width="106" height="74" rx="5" fill="url(#cozyScreenGrad)" />
+        {/* Soft sparkles on screen */}
+        <text x="446" y="336" fontSize="11" fill="#f4a0b0" opacity="0.8" fontFamily="sans-serif">✦</text>
+        <text x="468" y="322" fontSize="8" fill="#f4c04a" opacity="0.7" fontFamily="sans-serif">✦</text>
+        <text x="492" y="340" fontSize="10" fill="#f4a0b0" opacity="0.6" fontFamily="sans-serif">✦</text>
+        <text x="458" y="358" fontSize="7" fill="#f4c04a" opacity="0.5" fontFamily="sans-serif">✦</text>
+        {/* Heart center of screen */}
+        <text x="475" y="348" fontSize="18" textAnchor="middle" fill="#f08090" opacity="0.85" fontFamily="sans-serif">♥</text>
         {/* Hinge */}
-        <rect x="416" y="380" width="118" height="6" rx="2.5" fill="#3c3c4c" />
-        {/* Keyboard */}
-        <rect x="416" y="385" width="118" height="9" rx="4" fill="#d0d0d8" />
+        <rect x="416" y="380" width="118" height="6" rx="2.5" fill="#d8a880" />
+        {/* Keyboard — warm tones */}
+        <rect x="416" y="385" width="118" height="9" rx="4" fill="#e8c898" />
         {[0,1,2,3,4,5].map(i => (
-          <rect key={`k-${i}`} x={420+i*18} y="387" width="13" height="4.5" rx="1.2" fill="#b8b8c0" />
+          <rect key={`k-${i}`} x={420+i*18} y="387" width="13" height="4.5" rx="1.2" fill="#d8b880" />
         ))}
+        {/* Heart sticker on lid */}
+        <text x="490" y="312" fontSize="12" fill="#f08090" fontFamily="sans-serif" opacity="0.9">♥</text>
+        {/* Star sticker on lid */}
+        <text x="428" y="368" fontSize="10" fill="#f4c04a" fontFamily="sans-serif" opacity="0.85">★</text>
+        {/* Small logo circle */}
+        <circle cx="475" cy="293" r="5" fill="#e8b0a0" opacity="0.4" />
       </ClickableObj>
 
       {/* === VANITY / MIRROR === */}
@@ -824,6 +867,64 @@ function BedroomScene({ onSelect, avatarPhase }) {
           <path d="M834,405 Q846,398 860,406" stroke="#2a5820" strokeWidth="1.2" fill="none" />
           <path d="M885,370 Q882,380 863,380" stroke="#2a5820" strokeWidth="1.2" fill="none" />
         </motion.g>
+      </ClickableObj>
+
+      {/* === FRAMED STOCK CHART — decorative wall art (non-clickable) === */}
+      {/* Wooden frame */}
+      <rect x="222" y="263" width="68" height="56" rx="5" fill="#c8985e" />
+      <rect x="222" y="263" width="68" height="56" rx="5" fill="none" stroke="#b07838" strokeWidth="2.5" />
+      {/* Inner canvas */}
+      <rect x="228" y="269" width="56" height="44" rx="3" fill="#f5f0e8" />
+      {/* Frame inner shadow detail */}
+      <rect x="228" y="269" width="56" height="44" rx="3" fill="none" stroke="#e0d0b8" strokeWidth="1" />
+      {/* Chart grid lines */}
+      <line x1="230" y1="302" x2="282" y2="302" stroke="#e8ddd0" strokeWidth="0.8" />
+      <line x1="230" y1="293" x2="282" y2="293" stroke="#e8ddd0" strokeWidth="0.8" />
+      <line x1="230" y1="284" x2="282" y2="284" stroke="#e8ddd0" strokeWidth="0.8" />
+      {/* Area fill under chart line */}
+      <path d="M232,307 L241,303 L250,299 L259,292 L268,288 L277,281 L281,278 L281,310 L232,310Z"
+        fill="#5a9840" opacity="0.13" />
+      {/* Upward trending chart line */}
+      <polyline points="232,307 241,303 250,299 259,292 268,288 277,281 281,278"
+        stroke="#5a9840" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      {/* Small dot at end of line */}
+      <circle cx="281" cy="278" r="2.5" fill="#5a9840" opacity="0.8" />
+      {/* Hanging nail */}
+      <circle cx="256" cy="263" r="2" fill="#a07838" />
+
+      {/* === FILING CABINET — Trading AI (clickable) === */}
+      <ClickableObj id="filingcabinet" onSelect={onSelect} isComingSoon={false} glowColor="#78b8ff">
+        {/* Top ledge */}
+        <rect x="218" y="397" width="72" height="9" rx="4" fill="#d8aa70" />
+        {/* Cabinet body */}
+        <rect x="222" y="404" width="64" height="118" rx="6" fill="#c89860" />
+        {/* Cabinet body shadow detail */}
+        <rect x="222" y="404" width="64" height="118" rx="6" fill="none" stroke="#b07840" strokeWidth="1.5" />
+        {/* Drawer 1 */}
+        <rect x="227" y="410" width="54" height="32" rx="3" fill="#b88050" />
+        <rect x="229" y="412" width="50" height="28" rx="2" fill="#c89060" />
+        {/* Drawer 1 handle */}
+        <rect x="244" y="422" width="20" height="7" rx="3" fill="#e0b878" />
+        <line x1="249" y1="425.5" x2="259" y2="425.5" stroke="#c8a058" strokeWidth="1.2" />
+        {/* Drawer 2 */}
+        <rect x="227" y="447" width="54" height="32" rx="3" fill="#b88050" />
+        <rect x="229" y="449" width="50" height="28" rx="2" fill="#c89060" />
+        {/* Drawer 2 handle */}
+        <rect x="244" y="459" width="20" height="7" rx="3" fill="#e0b878" />
+        <line x1="249" y1="462.5" x2="259" y2="462.5" stroke="#c8a058" strokeWidth="1.2" />
+        {/* Drawer 3 */}
+        <rect x="227" y="484" width="54" height="32" rx="3" fill="#b88050" />
+        <rect x="229" y="486" width="50" height="28" rx="2" fill="#c89060" />
+        {/* Drawer 3 handle */}
+        <rect x="244" y="496" width="20" height="7" rx="3" fill="#e0b878" />
+        <line x1="249" y1="499.5" x2="259" y2="499.5" stroke="#c8a058" strokeWidth="1.2" />
+        {/* Cabinet feet */}
+        <rect x="225" y="519" width="12" height="7" rx="2" fill="#a07040" />
+        <rect x="271" y="519" width="12" height="7" rx="2" fill="#a07040" />
+        {/* Small label tabs on drawers */}
+        <rect x="229" y="413" width="22" height="6" rx="1.5" fill="#f8f0e0" opacity="0.7" />
+        <rect x="229" y="450" width="22" height="6" rx="1.5" fill="#f8f0e0" opacity="0.7" />
+        <rect x="229" y="487" width="22" height="6" rx="1.5" fill="#f8f0e0" opacity="0.7" />
       </ClickableObj>
 
       {/* === AVATAR === */}
