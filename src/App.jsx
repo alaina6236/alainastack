@@ -463,19 +463,6 @@ function BedroomScene({ onSelect, avatarPhase }) {
       <circle cx="640" cy="12.5" r="7" fill="#d8b478" />
       <polygon points="430,207 570,207 640,380 360,380" fill="#fff8e0" opacity="0.06" />
 
-      {/* === STANDING FLOOR LAMP — bottom right, right of plant === */}
-      {/* Lamp shade */}
-      <path d="M911,148 L969,148 L961,180 L919,180Z" fill="#f4d888" />
-      <path d="M911,148 L969,148" stroke="#d8b870" strokeWidth="2.5" />
-      {/* Tall stem to floor */}
-      <rect x="938" y="179" width="8" height="359" rx="4" fill="#e8c870" />
-      {/* Weighted base */}
-      <ellipse cx="942" cy="540" rx="30" ry="9" fill="#c8a860" />
-      <ellipse cx="942" cy="538" rx="23" ry="6" fill="#d8b870" />
-      {/* Glow */}
-      <LampGlow />
-
-
       {/* === BOOKSHELF — left wall, narrower + shorter so vanity is clearly separate === */}
       <ClickableObj id="bookshelf" onSelect={onSelect} isComingSoon={true} glowColor="#90b8ff">
         <g transform="translate(812, -60)">
@@ -518,107 +505,61 @@ function BedroomScene({ onSelect, avatarPhase }) {
 
       {/* === FRAMED STOCK CHART — wall art above large filing cabinet === */}
       {/* Wooden frame */}
-      <rect x="51" y="336" width="90" height="66" rx="6" fill="#c8985e" />
-      <rect x="51" y="336" width="90" height="66" rx="6" fill="none" stroke="#b07838" strokeWidth="2.8" />
+      <rect x="51" y="278" width="90" height="66" rx="6" fill="#c8985e" />
+      <rect x="51" y="278" width="90" height="66" rx="6" fill="none" stroke="#b07838" strokeWidth="2.8" />
       {/* Inner canvas */}
-      <rect x="57" y="342" width="78" height="54" rx="3" fill="#f5f0e8" />
-      <rect x="57" y="342" width="78" height="54" rx="3" fill="none" stroke="#e0d0b8" strokeWidth="1" />
+      <rect x="57" y="284" width="78" height="54" rx="3" fill="#f5f0e8" />
+      <rect x="57" y="284" width="78" height="54" rx="3" fill="none" stroke="#e0d0b8" strokeWidth="1" />
       {/* Chart grid */}
-      <line x1="59" y1="382" x2="133" y2="382" stroke="#e8ddd0" strokeWidth="0.9" />
-      <line x1="59" y1="370" x2="133" y2="370" stroke="#e8ddd0" strokeWidth="0.9" />
-      <line x1="59" y1="358" x2="133" y2="358" stroke="#e8ddd0" strokeWidth="0.9" />
+      <line x1="59" y1="324" x2="133" y2="324" stroke="#e8ddd0" strokeWidth="0.9" />
+      <line x1="59" y1="312" x2="133" y2="312" stroke="#e8ddd0" strokeWidth="0.9" />
+      <line x1="59" y1="300" x2="133" y2="300" stroke="#e8ddd0" strokeWidth="0.9" />
       {/* Area fill under chart line */}
-      <path d="M61,387 L72,382 L83,376 L95,368 L106,362 L118,355 L132,349 L132,390 L61,390Z"
+      <path d="M61,329 L72,324 L83,318 L95,310 L106,304 L118,297 L132,291 L132,332 L61,332Z"
         fill="#5a9840" opacity="0.14" />
       {/* Upward trending line */}
-      <polyline points="61,387 72,382 83,376 95,368 106,362 118,355 132,349"
+      <polyline points="61,329 72,324 83,318 95,310 106,304 118,297 132,291"
         stroke="#5a9840" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="132" cy="349" r="3" fill="#5a9840" opacity="0.85" />
+      <circle cx="132" cy="291" r="3" fill="#5a9840" opacity="0.85" />
       {/* Hanging nail */}
-      <circle cx="96" cy="336" r="2.5" fill="#a07838" />
+      <circle cx="96" cy="278" r="2.5" fill="#a07838" />
 
       {/* === FILING CABINET — large, fills bottom-left corner === */}
       <ClickableObj id="filingcabinet" onSelect={onSelect} isComingSoon={false} glowColor="#78b8ff">
         <g transform="translate(42, 0)">
         {/* Top ledge */}
-        <rect x="2" y="406" width="156" height="11" rx="5" fill="#d8aa70" />
+        <rect x="2" y="350" width="144" height="10" rx="5" fill="#d8aa70" />
         {/* Body */}
-        <rect x="6" y="415" width="148" height="220" rx="7" fill="#c89860" />
-        <rect x="6" y="415" width="148" height="220" rx="7" fill="none" stroke="#b07840" strokeWidth="2" />
+        <rect x="6" y="360" width="130" height="183" rx="7" fill="#c89860" />
+        <rect x="6" y="360" width="130" height="183" rx="7" fill="none" stroke="#b07840" strokeWidth="2" />
         {/* Drawer 1 */}
-        <rect x="13" y="422" width="134" height="58" rx="4" fill="#b88050" />
-        <rect x="16" y="425" width="128" height="52" rx="3" fill="#c89060" />
+        <rect x="12" y="367" width="118" height="52" rx="4" fill="#b88050" />
+        <rect x="15" y="370" width="112" height="46" rx="3" fill="#c89060" />
         {/* Drawer 1 handle */}
-        <rect x="52" y="446" width="56" height="11" rx="4" fill="#e0b878" />
-        <line x1="60" y1="451.5" x2="100" y2="451.5" stroke="#c8a058" strokeWidth="1.5" />
+        <rect x="48" y="388" width="46" height="10" rx="4" fill="#e0b878" />
+        <line x1="55" y1="393" x2="89" y2="393" stroke="#c8a058" strokeWidth="1.5" />
         {/* Drawer 1 label tab */}
-        <rect x="16" y="426" width="48" height="9" rx="2" fill="#f8f0e0" opacity="0.75" />
+        <rect x="15" y="371" width="42" height="8" rx="2" fill="#f8f0e0" opacity="0.75" />
         {/* Drawer 2 */}
-        <rect x="13" y="485" width="134" height="58" rx="4" fill="#b88050" />
-        <rect x="16" y="488" width="128" height="52" rx="3" fill="#c89060" />
+        <rect x="12" y="424" width="118" height="52" rx="4" fill="#b88050" />
+        <rect x="15" y="427" width="112" height="46" rx="3" fill="#c89060" />
         {/* Drawer 2 handle */}
-        <rect x="52" y="509" width="56" height="11" rx="4" fill="#e0b878" />
-        <line x1="60" y1="514.5" x2="100" y2="514.5" stroke="#c8a058" strokeWidth="1.5" />
+        <rect x="48" y="445" width="46" height="10" rx="4" fill="#e0b878" />
+        <line x1="55" y1="450" x2="89" y2="450" stroke="#c8a058" strokeWidth="1.5" />
         {/* Drawer 2 label tab */}
-        <rect x="16" y="489" width="48" height="9" rx="2" fill="#f8f0e0" opacity="0.75" />
+        <rect x="15" y="428" width="42" height="8" rx="2" fill="#f8f0e0" opacity="0.75" />
         {/* Drawer 3 */}
-        <rect x="13" y="548" width="134" height="58" rx="4" fill="#b88050" />
-        <rect x="16" y="551" width="128" height="52" rx="3" fill="#c89060" />
+        <rect x="12" y="481" width="118" height="52" rx="4" fill="#b88050" />
+        <rect x="15" y="484" width="112" height="46" rx="3" fill="#c89060" />
         {/* Drawer 3 handle */}
-        <rect x="52" y="572" width="56" height="11" rx="4" fill="#e0b878" />
-        <line x1="60" y1="577.5" x2="100" y2="577.5" stroke="#c8a058" strokeWidth="1.5" />
+        <rect x="48" y="502" width="46" height="10" rx="4" fill="#e0b878" />
+        <line x1="55" y1="507" x2="89" y2="507" stroke="#c8a058" strokeWidth="1.5" />
         {/* Drawer 3 label tab */}
-        <rect x="16" y="552" width="48" height="9" rx="2" fill="#f8f0e0" opacity="0.75" />
+        <rect x="15" y="485" width="42" height="8" rx="2" fill="#f8f0e0" opacity="0.75" />
         {/* Feet */}
-        <rect x="10" y="630" width="18" height="8" rx="3" fill="#a07040" />
-        <rect x="138" y="630" width="18" height="8" rx="3" fill="#a07040" />
+        <rect x="10" y="537" width="16" height="6" rx="3" fill="#a07040" />
+        <rect x="120" y="537" width="16" height="6" rx="3" fill="#a07040" />
         </g>
-      </ClickableObj>
-
-      {/* === DESK === */}
-      <rect x="290" y="382" width="350" height="20" rx="7" fill="#d8a870" />
-      <rect x="300" y="400" width="20" height="90" rx="6" fill="#c89050" />
-      <rect x="605" y="400" width="20" height="90" rx="6" fill="#c89050" />
-      <rect x="298" y="400" width="328" height="12" rx="4" fill="#b88040" opacity="0.4" />
-      {/* Pencil cup */}
-      <rect x="558" y="358" width="30" height="27" rx="5" fill="#e8c078" />
-      <line x1="565" y1="358" x2="563" y2="340" stroke="#d06040" strokeWidth="3.5" strokeLinecap="round" />
-      <line x1="573" y1="358" x2="572" y2="338" stroke="#f8f8e8" strokeWidth="3.5" strokeLinecap="round" />
-      <line x1="581" y1="358" x2="582" y2="341" stroke="#4080c0" strokeWidth="3.5" strokeLinecap="round" />
-      {/* Notebook */}
-      <rect x="312" y="366" width="58" height="20" rx="3" fill="#f8b8b8" transform="rotate(-3 312 366)" />
-      <line x1="318" y1="373" x2="363" y2="370" stroke="#e09090" strokeWidth="1.3" />
-      <line x1="318" y1="379" x2="363" y2="376" stroke="#e09090" strokeWidth="1.3" />
-      {/* Coffee mug */}
-      <rect x="398" y="355" width="28" height="30" rx="5" fill="#b87850" />
-      <path d="M426,363 Q438,363 438,374 Q438,385 426,385" stroke="#a86840" strokeWidth="3.5" fill="none" strokeLinecap="round" />
-      <rect x="401" y="348" width="22" height="10" rx="3" fill="#e8d8c0" opacity="0.65" />
-      <motion.path d="M406,348 Q409,340 406,334" stroke="#d8cfc0" strokeWidth="2" fill="none" strokeLinecap="round"
-        animate={{ opacity:[0.2,0.7,0.2] }} transition={{ duration:2.2, repeat:Infinity }} />
-      <motion.path d="M414,346 Q417,338 414,332" stroke="#d8cfc0" strokeWidth="2" fill="none" strokeLinecap="round"
-        animate={{ opacity:[0.6,0.2,0.6] }} transition={{ duration:2.2, repeat:Infinity, delay:0.6 }} />
-
-      {/* === LAPTOP (About Me) === */}
-      <ClickableObj id="laptop" onSelect={onSelect} isComingSoon={false} glowColor="#ffb0d0">
-        <motion.ellipse cx="460" cy="355" rx="95" ry="50" fill="url(#laptopGlow)"
-          animate={{ opacity:[0.2,0.5,0.2] }} transition={{ duration:3.5, repeat:Infinity }} />
-        <rect x="407" y="380" width="136" height="12" rx="4" fill="#e8c8a0" />
-        <rect x="400" y="389" width="150" height="7" rx="3.5" fill="#d8b890" />
-        <rect x="416" y="298" width="118" height="85" rx="7" fill="#e8b8a8" />
-        <rect x="422" y="304" width="106" height="74" rx="5" fill="url(#cozyScreenGrad)" />
-        <text x="446" y="336" fontSize="11" fill="#f4a0b0" opacity="0.8" fontFamily="sans-serif">✦</text>
-        <text x="468" y="322" fontSize="8" fill="#f4c04a" opacity="0.7" fontFamily="sans-serif">✦</text>
-        <text x="492" y="340" fontSize="10" fill="#f4a0b0" opacity="0.6" fontFamily="sans-serif">✦</text>
-        <text x="458" y="358" fontSize="7" fill="#f4c04a" opacity="0.5" fontFamily="sans-serif">✦</text>
-        <text x="475" y="348" fontSize="18" textAnchor="middle" fill="#f08090" opacity="0.85" fontFamily="sans-serif">♥</text>
-        <rect x="416" y="380" width="118" height="6" rx="2.5" fill="#d8a880" />
-        <rect x="416" y="385" width="118" height="9" rx="4" fill="#e8c898" />
-        {[0,1,2,3,4,5].map(i => (
-          <rect key={`k-${i}`} x={420+i*18} y="387" width="13" height="4.5" rx="1.2" fill="#d8b880" />
-        ))}
-        <text x="490" y="312" fontSize="12" fill="#f08090" fontFamily="sans-serif" opacity="0.9">♥</text>
-        <text x="428" y="368" fontSize="10" fill="#f4c04a" fontFamily="sans-serif" opacity="0.85">★</text>
-        <circle cx="475" cy="293" r="5" fill="#e8b0a0" opacity="0.4" />
       </ClickableObj>
 
       {/* === VANITY / MIRROR — smaller, right of bookshelf, no overlap === */}
@@ -718,6 +659,52 @@ function BedroomScene({ onSelect, avatarPhase }) {
       <rect x="124" y="244" width="18" height="15" rx="3" fill="#e0c8f0" opacity="0.7" />
       <rect x="146" y="246" width="14" height="13" rx="3" fill="#c8e8d0" opacity="0.7" />
 
+      {/* === DESK === */}
+      <rect x="290" y="382" width="350" height="20" rx="7" fill="#d8a870" />
+      <rect x="300" y="400" width="20" height="90" rx="6" fill="#c89050" />
+      <rect x="605" y="400" width="20" height="90" rx="6" fill="#c89050" />
+      <rect x="298" y="400" width="328" height="12" rx="4" fill="#b88040" opacity="0.4" />
+      {/* Pencil cup */}
+      <rect x="558" y="358" width="30" height="27" rx="5" fill="#e8c078" />
+      <line x1="565" y1="358" x2="563" y2="340" stroke="#d06040" strokeWidth="3.5" strokeLinecap="round" />
+      <line x1="573" y1="358" x2="572" y2="338" stroke="#f8f8e8" strokeWidth="3.5" strokeLinecap="round" />
+      <line x1="581" y1="358" x2="582" y2="341" stroke="#4080c0" strokeWidth="3.5" strokeLinecap="round" />
+      {/* Notebook */}
+      <rect x="312" y="366" width="58" height="20" rx="3" fill="#f8b8b8" transform="rotate(-3 312 366)" />
+      <line x1="318" y1="373" x2="363" y2="370" stroke="#e09090" strokeWidth="1.3" />
+      <line x1="318" y1="379" x2="363" y2="376" stroke="#e09090" strokeWidth="1.3" />
+      {/* Coffee mug */}
+      <rect x="398" y="355" width="28" height="30" rx="5" fill="#b87850" />
+      <path d="M426,363 Q438,363 438,374 Q438,385 426,385" stroke="#a86840" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+      <rect x="401" y="348" width="22" height="10" rx="3" fill="#e8d8c0" opacity="0.65" />
+      <motion.path d="M406,348 Q409,340 406,334" stroke="#d8cfc0" strokeWidth="2" fill="none" strokeLinecap="round"
+        animate={{ opacity:[0.2,0.7,0.2] }} transition={{ duration:2.2, repeat:Infinity }} />
+      <motion.path d="M414,346 Q417,338 414,332" stroke="#d8cfc0" strokeWidth="2" fill="none" strokeLinecap="round"
+        animate={{ opacity:[0.6,0.2,0.6] }} transition={{ duration:2.2, repeat:Infinity, delay:0.6 }} />
+
+      {/* === LAPTOP (About Me) === */}
+      <ClickableObj id="laptop" onSelect={onSelect} isComingSoon={false} glowColor="#ffb0d0">
+        <motion.ellipse cx="460" cy="355" rx="95" ry="50" fill="url(#laptopGlow)"
+          animate={{ opacity:[0.2,0.5,0.2] }} transition={{ duration:3.5, repeat:Infinity }} />
+        <rect x="407" y="380" width="136" height="12" rx="4" fill="#e8c8a0" />
+        <rect x="400" y="389" width="150" height="7" rx="3.5" fill="#d8b890" />
+        <rect x="416" y="298" width="118" height="85" rx="7" fill="#e8b8a8" />
+        <rect x="422" y="304" width="106" height="74" rx="5" fill="url(#cozyScreenGrad)" />
+        <text x="446" y="336" fontSize="11" fill="#f4a0b0" opacity="0.8" fontFamily="sans-serif">✦</text>
+        <text x="468" y="322" fontSize="8" fill="#f4c04a" opacity="0.7" fontFamily="sans-serif">✦</text>
+        <text x="492" y="340" fontSize="10" fill="#f4a0b0" opacity="0.6" fontFamily="sans-serif">✦</text>
+        <text x="458" y="358" fontSize="7" fill="#f4c04a" opacity="0.5" fontFamily="sans-serif">✦</text>
+        <text x="475" y="348" fontSize="18" textAnchor="middle" fill="#f08090" opacity="0.85" fontFamily="sans-serif">♥</text>
+        <rect x="416" y="380" width="118" height="6" rx="2.5" fill="#d8a880" />
+        <rect x="416" y="385" width="118" height="9" rx="4" fill="#e8c898" />
+        {[0,1,2,3,4,5].map(i => (
+          <rect key={`k-${i}`} x={420+i*18} y="387" width="13" height="4.5" rx="1.2" fill="#d8b880" />
+        ))}
+        <text x="490" y="312" fontSize="12" fill="#f08090" fontFamily="sans-serif" opacity="0.9">♥</text>
+        <text x="428" y="368" fontSize="10" fill="#f4c04a" fontFamily="sans-serif" opacity="0.85">★</text>
+        <circle cx="475" cy="293" r="5" fill="#e8b0a0" opacity="0.4" />
+      </ClickableObj>
+
       {/* === RECORD PLAYER DRESSER === */}
       <ClickableObj id="record" onSelect={onSelect} isComingSoon={true} glowColor="#d0a8ff">
         <rect x="690" y="285" width="210" height="105" rx="7" fill="#c8985e" />
@@ -782,6 +769,18 @@ function BedroomScene({ onSelect, avatarPhase }) {
           <path d="M885,370 Q882,380 863,380" stroke="#2a5820" strokeWidth="1.2" fill="none" />
         </motion.g>
       </ClickableObj>
+
+      {/* === STANDING FLOOR LAMP — bottom right, right of plant === */}
+      {/* Lamp shade */}
+      <path d="M911,148 L969,148 L961,180 L919,180Z" fill="#f4d888" />
+      <path d="M911,148 L969,148" stroke="#d8b870" strokeWidth="2.5" />
+      {/* Tall stem to floor */}
+      <rect x="938" y="179" width="8" height="359" rx="4" fill="#e8c870" />
+      {/* Weighted base */}
+      <ellipse cx="942" cy="540" rx="30" ry="9" fill="#c8a860" />
+      <ellipse cx="942" cy="538" rx="23" ry="6" fill="#d8b870" />
+      {/* Glow */}
+      <LampGlow />
 
       {/* === AVATAR === */}
       <motion.g
@@ -883,10 +882,21 @@ export default function App() {
         </motion.h1>
         <motion.p
           initial={{ opacity: 0 }}
-          animate={{ opacity: 0.85 }}
+          animate={{ opacity: 1 }}
           transition={{ delay: 1.2, duration: 0.8 }}
-          className="mt-1"
-          style={{ color: '#68a8e8', fontFamily: "'Caveat', cursive", fontSize: 'clamp(1.1rem,2.2vw,1.4rem)' }}
+          className="mt-2"
+          style={{
+            color: '#4878b0',
+            fontFamily: "'Caveat', cursive",
+            fontSize: 'clamp(1rem,2vw,1.3rem)',
+            background: 'rgba(210, 235, 255, 0.55)',
+            backdropFilter: 'blur(6px)',
+            WebkitBackdropFilter: 'blur(6px)',
+            borderRadius: '10px',
+            padding: '3px 16px',
+            display: 'inline-block',
+            border: '1px solid rgba(180,215,255,0.4)',
+          }}
         >
           Click a glowing object to explore a project
         </motion.p>
