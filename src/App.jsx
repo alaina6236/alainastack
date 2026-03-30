@@ -476,37 +476,6 @@ function BedroomScene({ onSelect, avatarPhase }) {
       <rect x="648" y="313" width="22" height="14" rx="3" fill="#f0e0c8" opacity="0.85" />
       <circle cx="695" cy="320" r="6" fill="#e8c880" opacity="0.7" />
 
-      {/* === BED === */}
-      <rect x="634" y="350" width="366" height="215" rx="10" fill="#c89060" />
-      <rect x="940" y="282" width="60" height="290" rx="14" fill="#d8a870" />
-      <rect x="950" y="292" width="40" height="270" rx="10" fill="#c49050" />
-      <rect x="955" y="310" width="30" height="80" rx="6" fill="#d4a060" opacity="0.5" />
-      <rect x="955" y="400" width="30" height="80" rx="6" fill="#d4a060" opacity="0.5" />
-      <rect x="644" y="360" width="332" height="192" rx="9" fill="#f4e4cc" />
-      <rect x="644" y="432" width="332" height="120" rx="9" fill="#e8c0cc" />
-      <path d="M644,455 Q810,445 976,455" stroke="#d8a8b8" strokeWidth="2" fill="none" />
-      <path d="M644,478 Q810,468 976,478" stroke="#d8a8b8" strokeWidth="2" fill="none" />
-      <path d="M644,500 Q810,490 976,500" stroke="#d8a8b8" strokeWidth="1.5" fill="none" />
-      <path d="M644,432 Q680,425 710,432 L710,452 Q680,444 644,450Z" fill="#eeccd8" />
-      <rect x="895" y="370" width="65" height="78" rx="14" fill="#ffe8f0" />
-      <rect x="905" y="380" width="45" height="58" rx="10" fill="#ffd8e8" />
-      {/* Pillow 2 — clearly illustrated decorative pillow */}
-      <rect x="838" y="374" width="52" height="67" rx="13" fill="#e8dcff" />
-      <rect x="838" y="374" width="52" height="67" rx="13" fill="none" stroke="#c8b0e8" strokeWidth="1.8" />
-      {/* Pillow fold line */}
-      <line x1="838" y1="407" x2="890" y2="407" stroke="#d4bef0" strokeWidth="1.2" />
-      {/* Center button stitch */}
-      <circle cx="864" cy="407" r="4" fill="#c8a8e0" />
-      <circle cx="864" cy="407" r="2" fill="#b898d0" />
-      <circle cx="730" cy="445" r="20" fill="#f4c890" />
-      <circle cx="719" cy="430" r="11" fill="#f4c890" />
-      <circle cx="741" cy="430" r="11" fill="#f4c890" />
-      <ellipse cx="723" cy="431" rx="4" ry="3" fill="#e8b880" />
-      <ellipse cx="737" cy="431" rx="4" ry="3" fill="#e8b880" />
-      <circle cx="724" cy="448" r="3.5" fill="#8b5e2a" />
-      <circle cx="736" cy="448" r="3.5" fill="#8b5e2a" />
-      <ellipse cx="730" cy="455" rx="4" ry="2.5" fill="#7a4a1a" opacity="0.7" />
-      <path d="M727,452 Q730,456 733,452" stroke="#7a4a1a" strokeWidth="1.5" fill="none" strokeLinecap="round" />
 
       {/* === BOOKSHELF — left wall, narrower + shorter so vanity is clearly separate === */}
       <ClickableObj id="bookshelf" onSelect={onSelect} isComingSoon={true} glowColor="#90b8ff">
