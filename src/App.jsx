@@ -490,7 +490,14 @@ function BedroomScene({ onSelect, avatarPhase }) {
       <path d="M644,432 Q680,425 710,432 L710,452 Q680,444 644,450Z" fill="#eeccd8" />
       <rect x="895" y="370" width="65" height="78" rx="14" fill="#ffe8f0" />
       <rect x="905" y="380" width="45" height="58" rx="10" fill="#ffd8e8" />
-      <rect x="840" y="375" width="50" height="65" rx="12" fill="#f0e8ff" />
+      {/* Pillow 2 — clearly illustrated decorative pillow */}
+      <rect x="838" y="374" width="52" height="67" rx="13" fill="#e8dcff" />
+      <rect x="838" y="374" width="52" height="67" rx="13" fill="none" stroke="#c8b0e8" strokeWidth="1.8" />
+      {/* Pillow fold line */}
+      <line x1="838" y1="407" x2="890" y2="407" stroke="#d4bef0" strokeWidth="1.2" />
+      {/* Center button stitch */}
+      <circle cx="864" cy="407" r="4" fill="#c8a8e0" />
+      <circle cx="864" cy="407" r="2" fill="#b898d0" />
       <circle cx="730" cy="445" r="20" fill="#f4c890" />
       <circle cx="719" cy="430" r="11" fill="#f4c890" />
       <circle cx="741" cy="430" r="11" fill="#f4c890" />
@@ -539,55 +546,61 @@ function BedroomScene({ onSelect, avatarPhase }) {
         <text x="70" y="315" textAnchor="middle" fontSize="10" fill="#3870b0" fontFamily="Nunito,sans-serif" fontWeight="700">coming soon</text>
       </ClickableObj>
 
-      {/* === FRAMED STOCK CHART — wall art on left wall below bookshelf === */}
+      {/* === FRAMED STOCK CHART — wall art above large filing cabinet === */}
       {/* Wooden frame */}
-      <rect x="12" y="344" width="66" height="54" rx="5" fill="#c8985e" />
-      <rect x="12" y="344" width="66" height="54" rx="5" fill="none" stroke="#b07838" strokeWidth="2.5" />
+      <rect x="8" y="336" width="90" height="66" rx="6" fill="#c8985e" />
+      <rect x="8" y="336" width="90" height="66" rx="6" fill="none" stroke="#b07838" strokeWidth="2.8" />
       {/* Inner canvas */}
-      <rect x="17" y="349" width="56" height="44" rx="3" fill="#f5f0e8" />
-      <rect x="17" y="349" width="56" height="44" rx="3" fill="none" stroke="#e0d0b8" strokeWidth="1" />
+      <rect x="14" y="342" width="78" height="54" rx="3" fill="#f5f0e8" />
+      <rect x="14" y="342" width="78" height="54" rx="3" fill="none" stroke="#e0d0b8" strokeWidth="1" />
       {/* Chart grid */}
-      <line x1="19" y1="383" x2="71" y2="383" stroke="#e8ddd0" strokeWidth="0.8" />
-      <line x1="19" y1="373" x2="71" y2="373" stroke="#e8ddd0" strokeWidth="0.8" />
-      <line x1="19" y1="363" x2="71" y2="363" stroke="#e8ddd0" strokeWidth="0.8" />
-      {/* Area under line */}
-      <path d="M21,388 L30,384 L39,379 L48,372 L57,367 L66,361 L70,357 L70,390 L21,390Z"
-        fill="#5a9840" opacity="0.13" />
+      <line x1="16" y1="382" x2="90" y2="382" stroke="#e8ddd0" strokeWidth="0.9" />
+      <line x1="16" y1="370" x2="90" y2="370" stroke="#e8ddd0" strokeWidth="0.9" />
+      <line x1="16" y1="358" x2="90" y2="358" stroke="#e8ddd0" strokeWidth="0.9" />
+      {/* Area fill under chart line */}
+      <path d="M18,387 L29,382 L40,376 L52,368 L63,362 L75,355 L89,349 L89,390 L18,390Z"
+        fill="#5a9840" opacity="0.14" />
       {/* Upward trending line */}
-      <polyline points="21,388 30,384 39,379 48,372 57,367 66,361 70,357"
-        stroke="#5a9840" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="70" cy="357" r="2.5" fill="#5a9840" opacity="0.8" />
+      <polyline points="18,387 29,382 40,376 52,368 63,362 75,355 89,349"
+        stroke="#5a9840" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="89" cy="349" r="3" fill="#5a9840" opacity="0.85" />
       {/* Hanging nail */}
-      <circle cx="45" cy="344" r="2" fill="#a07838" />
+      <circle cx="53" cy="336" r="2.5" fill="#a07838" />
 
-      {/* === FILING CABINET — on floor below framed chart === */}
+      {/* === FILING CABINET — large, fills bottom-left corner === */}
       <ClickableObj id="filingcabinet" onSelect={onSelect} isComingSoon={false} glowColor="#78b8ff">
         {/* Top ledge */}
-        <rect x="9" y="409" width="70" height="8" rx="4" fill="#d8aa70" />
+        <rect x="2" y="406" width="156" height="11" rx="5" fill="#d8aa70" />
         {/* Body */}
-        <rect x="13" y="415" width="62" height="112" rx="6" fill="#c89860" />
-        <rect x="13" y="415" width="62" height="112" rx="6" fill="none" stroke="#b07840" strokeWidth="1.5" />
+        <rect x="6" y="415" width="148" height="220" rx="7" fill="#c89860" />
+        <rect x="6" y="415" width="148" height="220" rx="7" fill="none" stroke="#b07840" strokeWidth="2" />
         {/* Drawer 1 */}
-        <rect x="18" y="421" width="52" height="30" rx="3" fill="#b88050" />
-        <rect x="20" y="423" width="48" height="26" rx="2" fill="#c89060" />
-        <rect x="33" y="432" width="20" height="7" rx="3" fill="#e0b878" />
-        <line x1="38" y1="435.5" x2="48" y2="435.5" stroke="#c8a058" strokeWidth="1.2" />
-        <rect x="20" y="424" width="20" height="5" rx="1.5" fill="#f8f0e0" opacity="0.7" />
+        <rect x="13" y="422" width="134" height="58" rx="4" fill="#b88050" />
+        <rect x="16" y="425" width="128" height="52" rx="3" fill="#c89060" />
+        {/* Drawer 1 handle */}
+        <rect x="52" y="446" width="56" height="11" rx="4" fill="#e0b878" />
+        <line x1="60" y1="451.5" x2="100" y2="451.5" stroke="#c8a058" strokeWidth="1.5" />
+        {/* Drawer 1 label tab */}
+        <rect x="16" y="426" width="48" height="9" rx="2" fill="#f8f0e0" opacity="0.75" />
         {/* Drawer 2 */}
-        <rect x="18" y="456" width="52" height="30" rx="3" fill="#b88050" />
-        <rect x="20" y="458" width="48" height="26" rx="2" fill="#c89060" />
-        <rect x="33" y="467" width="20" height="7" rx="3" fill="#e0b878" />
-        <line x1="38" y1="470.5" x2="48" y2="470.5" stroke="#c8a058" strokeWidth="1.2" />
-        <rect x="20" y="459" width="20" height="5" rx="1.5" fill="#f8f0e0" opacity="0.7" />
+        <rect x="13" y="485" width="134" height="58" rx="4" fill="#b88050" />
+        <rect x="16" y="488" width="128" height="52" rx="3" fill="#c89060" />
+        {/* Drawer 2 handle */}
+        <rect x="52" y="509" width="56" height="11" rx="4" fill="#e0b878" />
+        <line x1="60" y1="514.5" x2="100" y2="514.5" stroke="#c8a058" strokeWidth="1.5" />
+        {/* Drawer 2 label tab */}
+        <rect x="16" y="489" width="48" height="9" rx="2" fill="#f8f0e0" opacity="0.75" />
         {/* Drawer 3 */}
-        <rect x="18" y="491" width="52" height="30" rx="3" fill="#b88050" />
-        <rect x="20" y="493" width="48" height="26" rx="2" fill="#c89060" />
-        <rect x="33" y="502" width="20" height="7" rx="3" fill="#e0b878" />
-        <line x1="38" y1="505.5" x2="48" y2="505.5" stroke="#c8a058" strokeWidth="1.2" />
-        <rect x="20" y="494" width="20" height="5" rx="1.5" fill="#f8f0e0" opacity="0.7" />
+        <rect x="13" y="548" width="134" height="58" rx="4" fill="#b88050" />
+        <rect x="16" y="551" width="128" height="52" rx="3" fill="#c89060" />
+        {/* Drawer 3 handle */}
+        <rect x="52" y="572" width="56" height="11" rx="4" fill="#e0b878" />
+        <line x1="60" y1="577.5" x2="100" y2="577.5" stroke="#c8a058" strokeWidth="1.5" />
+        {/* Drawer 3 label tab */}
+        <rect x="16" y="552" width="48" height="9" rx="2" fill="#f8f0e0" opacity="0.75" />
         {/* Feet */}
-        <rect x="16" y="524" width="10" height="6" rx="2" fill="#a07040" />
-        <rect x="62" y="524" width="10" height="6" rx="2" fill="#a07040" />
+        <rect x="10" y="630" width="18" height="8" rx="3" fill="#a07040" />
+        <rect x="138" y="630" width="18" height="8" rx="3" fill="#a07040" />
       </ClickableObj>
 
       {/* === DESK === */}
