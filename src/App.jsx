@@ -356,7 +356,7 @@ function ClickableObj({ id, onSelect, isComingSoon, glowColor, children }) {
 function LampGlow() {
   return (
     <motion.ellipse
-      cx="677" cy="315" rx="90" ry="65"
+      cx="942" cy="260" rx="90" ry="70"
       fill="url(#lampGlow)"
       animate={{ opacity: [0.4, 0.75, 0.55, 0.8, 0.4] }}
       transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
@@ -463,15 +463,15 @@ function BedroomScene({ onSelect, avatarPhase }) {
       <circle cx="640" cy="12.5" r="7" fill="#d8b478" />
       <polygon points="430,207 570,207 640,380 360,380" fill="#fff8e0" opacity="0.06" />
 
-      {/* === STANDING FLOOR LAMP === */}
+      {/* === STANDING FLOOR LAMP — bottom right, right of plant === */}
       {/* Lamp shade */}
-      <path d="M648,256 L706,256 L696,285 L658,285Z" fill="#f4d888" />
-      <path d="M648,256 L706,256" stroke="#d8b870" strokeWidth="2.5" />
-      {/* Tall stem from shade to floor */}
-      <rect x="678" y="284" width="8" height="100" rx="4" fill="#e8c870" />
-      {/* Weighted base on floor */}
-      <ellipse cx="682" cy="388" rx="26" ry="8" fill="#c8a860" />
-      <ellipse cx="682" cy="386" rx="20" ry="5.5" fill="#d8b870" />
+      <path d="M911,148 L969,148 L961,180 L919,180Z" fill="#f4d888" />
+      <path d="M911,148 L969,148" stroke="#d8b870" strokeWidth="2.5" />
+      {/* Tall stem to floor */}
+      <rect x="938" y="179" width="8" height="195" rx="4" fill="#e8c870" />
+      {/* Weighted base */}
+      <ellipse cx="942" cy="376" rx="30" ry="9" fill="#c8a860" />
+      <ellipse cx="942" cy="374" rx="23" ry="6" fill="#d8b870" />
       {/* Glow */}
       <LampGlow />
 
@@ -518,27 +518,28 @@ function BedroomScene({ onSelect, avatarPhase }) {
 
       {/* === FRAMED STOCK CHART — wall art above large filing cabinet === */}
       {/* Wooden frame */}
-      <rect x="8" y="336" width="90" height="66" rx="6" fill="#c8985e" />
-      <rect x="8" y="336" width="90" height="66" rx="6" fill="none" stroke="#b07838" strokeWidth="2.8" />
+      <rect x="68" y="336" width="90" height="66" rx="6" fill="#c8985e" />
+      <rect x="68" y="336" width="90" height="66" rx="6" fill="none" stroke="#b07838" strokeWidth="2.8" />
       {/* Inner canvas */}
-      <rect x="14" y="342" width="78" height="54" rx="3" fill="#f5f0e8" />
-      <rect x="14" y="342" width="78" height="54" rx="3" fill="none" stroke="#e0d0b8" strokeWidth="1" />
+      <rect x="74" y="342" width="78" height="54" rx="3" fill="#f5f0e8" />
+      <rect x="74" y="342" width="78" height="54" rx="3" fill="none" stroke="#e0d0b8" strokeWidth="1" />
       {/* Chart grid */}
-      <line x1="16" y1="382" x2="90" y2="382" stroke="#e8ddd0" strokeWidth="0.9" />
-      <line x1="16" y1="370" x2="90" y2="370" stroke="#e8ddd0" strokeWidth="0.9" />
-      <line x1="16" y1="358" x2="90" y2="358" stroke="#e8ddd0" strokeWidth="0.9" />
+      <line x1="76" y1="382" x2="150" y2="382" stroke="#e8ddd0" strokeWidth="0.9" />
+      <line x1="76" y1="370" x2="150" y2="370" stroke="#e8ddd0" strokeWidth="0.9" />
+      <line x1="76" y1="358" x2="150" y2="358" stroke="#e8ddd0" strokeWidth="0.9" />
       {/* Area fill under chart line */}
-      <path d="M18,387 L29,382 L40,376 L52,368 L63,362 L75,355 L89,349 L89,390 L18,390Z"
+      <path d="M78,387 L89,382 L100,376 L112,368 L123,362 L135,355 L149,349 L149,390 L78,390Z"
         fill="#5a9840" opacity="0.14" />
       {/* Upward trending line */}
-      <polyline points="18,387 29,382 40,376 52,368 63,362 75,355 89,349"
+      <polyline points="78,387 89,382 100,376 112,368 123,362 135,355 149,349"
         stroke="#5a9840" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="89" cy="349" r="3" fill="#5a9840" opacity="0.85" />
+      <circle cx="149" cy="349" r="3" fill="#5a9840" opacity="0.85" />
       {/* Hanging nail */}
-      <circle cx="53" cy="336" r="2.5" fill="#a07838" />
+      <circle cx="113" cy="336" r="2.5" fill="#a07838" />
 
       {/* === FILING CABINET — large, fills bottom-left corner === */}
       <ClickableObj id="filingcabinet" onSelect={onSelect} isComingSoon={false} glowColor="#78b8ff">
+        <g transform="translate(60, 0)">
         {/* Top ledge */}
         <rect x="2" y="406" width="156" height="11" rx="5" fill="#d8aa70" />
         {/* Body */}
@@ -571,6 +572,7 @@ function BedroomScene({ onSelect, avatarPhase }) {
         {/* Feet */}
         <rect x="10" y="630" width="18" height="8" rx="3" fill="#a07040" />
         <rect x="138" y="630" width="18" height="8" rx="3" fill="#a07040" />
+        </g>
       </ClickableObj>
 
       {/* === DESK === */}
@@ -676,7 +678,7 @@ function BedroomScene({ onSelect, avatarPhase }) {
 
       {/* === MEDICINE CABINET === */}
       <ClickableObj id="medicine" onSelect={onSelect} isComingSoon={false} glowColor="#a8ff88">
-        <g transform="translate(-817, 0)">
+        <g transform="translate(-757, 0)">
         <rect x="822" y="72" width="148" height="172" rx="9" fill="#d8c0a0" />
         <rect x="831" y="80" width="130" height="156" rx="6" fill="#f8f4ec" />
         <rect x="822" y="72" width="148" height="172" rx="9" fill="none" stroke="#c4a060" strokeWidth="2.8" />
@@ -707,12 +709,12 @@ function BedroomScene({ onSelect, avatarPhase }) {
       </ClickableObj>
 
       {/* === SMALL SHELF under medicine cabinet === */}
-      <rect x="5" y="258" width="148" height="13" rx="5" fill="#d4b880" />
-      <rect x="17" y="243" width="20" height="16" rx="4" fill="#f8c8b0" opacity="0.8" />
-      <rect x="41" y="246" width="16" height="13" rx="3" fill="#b0d4f0" opacity="0.8" />
-      <circle cx="69" cy="250" r="8" fill="#f4d4a0" opacity="0.7" />
-      <rect x="81" y="244" width="18" height="15" rx="3" fill="#e0c8f0" opacity="0.7" />
-      <rect x="103" y="246" width="14" height="13" rx="3" fill="#c8e8d0" opacity="0.7" />
+      <rect x="65" y="258" width="148" height="13" rx="5" fill="#d4b880" />
+      <rect x="77" y="243" width="20" height="16" rx="4" fill="#f8c8b0" opacity="0.8" />
+      <rect x="101" y="246" width="16" height="13" rx="3" fill="#b0d4f0" opacity="0.8" />
+      <circle cx="129" cy="250" r="8" fill="#f4d4a0" opacity="0.7" />
+      <rect x="141" y="244" width="18" height="15" rx="3" fill="#e0c8f0" opacity="0.7" />
+      <rect x="163" y="246" width="14" height="13" rx="3" fill="#c8e8d0" opacity="0.7" />
 
       {/* === RECORD PLAYER DRESSER === */}
       <ClickableObj id="record" onSelect={onSelect} isComingSoon={true} glowColor="#d0a8ff">
@@ -779,9 +781,9 @@ function BedroomScene({ onSelect, avatarPhase }) {
         </motion.g>
       </ClickableObj>
 
-      {/* === AVATAR — shifted right to clear left-side objects === */}
+      {/* === AVATAR === */}
       <motion.g
-        animate={{ x: avatarPhase === 'welcome' ? 465 : 340, y: 258 }}
+        animate={{ x: avatarPhase === 'welcome' ? 465 : 590, y: avatarPhase === 'welcome' ? 258 : 285 }}
         transition={{ type: 'spring', damping: 16, stiffness: 100 }}
       >
         <g transform="scale(1.9)">
