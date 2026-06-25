@@ -1,21 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@400;600;700&display=swap');
 @import "tailwindcss";
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+
+::selection { background: #8B7355; color: #f6f1ea; }
 
 body {
-  font-family: 'Nunito', sans-serif;
-  background: #1a0f07;
-  overflow: hidden;
-  height: 100vh;
-  width: 100vw;
+  font-family: 'Mulish', system-ui, sans-serif;
+  background: #b3a994;
 }
 
-#root {
-  width: 100%;
-  height: 100%;
-}
+#root { width: 100%; height: 100%; }

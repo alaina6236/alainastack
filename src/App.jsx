@@ -1,922 +1,444 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import './index.css'
+import headshot from './assets/headshot.jpg'
 
-// ─── Project Data ────────────────────────────────────────────────────────────
-const PROJECTS = {
-  vanity: {
-    id: 'vanity',
-    title: 'Layered',
-    description:
-      'A skincare AI shelf app that analyzes ingredient interactions via drag and drop. Helps users build safe, effective routines by detecting conflicts before they cause harm.',
-    tech: ['React', 'FastAPI', 'ChromaDB', 'Claude API', 'Python'],
-    link: null,
-    comingSoon: false,
-    visitLabel: 'Visit Project',
-  },
-  bookshelf: {
-    id: 'bookshelf',
-    title: 'Book Compatibility App',
-    description:
-      'A reading companion that matches you with books based on your mood, taste, and current read. Uses AI to surface recommendations you actually want.',
-    tech: ['Coming Soon'],
-    link: null,
-    comingSoon: true,
-    visitLabel: 'Coming Soon',
-  },
-  laptop: {
-    id: 'laptop',
-    title: 'Get to Know Me',
-    description:
-      'Hi, I am Alaina, a May 2026 graduate with a passion for AI, automation, and building things that actually work. I taught myself Python, RAG pipelines, and LLM development while finishing my degree and I have not stopped building since. I am drawn to roles where I can work across both the technical and human side of a product, whether that is solutions engineering, AI implementation, or product analytics. Outside of building I love skincare, wellness, traveling, trying new foods, and anything that sits at the crossroads of science and creativity.',
-    tech: [],
-    link: null,
-    comingSoon: false,
-    visitLabel: null,
-    links: [
-      { label: 'View Resume', url: 'https://drive.google.com/file/d/1sHrqJmbln19lvcUNZ0y0FLnOw90kQkiq/view?usp=sharing' },
-      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/alaina-griffiths/' },
-    ],
-  },
-  plant: {
-    id: 'plant',
-    title: 'Plant Care Website',
-    description:
-      'A handcrafted HTML site built to help launch a small business. Built the technical foundation while the founder and her mom brought the kokedama craft to life, giving the team the confidence to officially launch.',
-    tech: ['HTML', 'CSS', 'JavaScript', 'Claude Code'],
-    link: 'https://better-planet-inspo-site.vercel.app',
-    comingSoon: false,
-    visitLabel: 'Visit Project',
-  },
-  record: {
-    id: 'record',
-    title: 'Music Blending App',
-    description:
-      "A social music discovery tool that blends two people's listening histories into a shared playlist. Perfect for road trips, dinner parties, or finding your sonic overlap.",
-    tech: ['Coming Soon'],
-    link: null,
-    comingSoon: true,
-    visitLabel: 'Coming Soon',
-  },
-  medicine: {
-    id: 'medicine',
-    title: 'InsulinIQ',
-    description:
-      'An AI-powered diabetes insulin stock tracker that monitors usage patterns, predicts reorder dates, and sends low-stock alerts before you run out.',
-    tech: ['Python', 'FastAPI', 'Claude API', 'SQLite', 'Twilio'],
-    link: null,
-    comingSoon: false,
-    visitLabel: 'Visit Project',
-  },
-  filingcabinet: {
-    id: 'filingcabinet',
-    title: 'Trading AI Research Tool',
-    description:
-      'An LLM-powered agentic research assistant built at Beehive Investments. Designed RAG pipelines to surface real-time market insights and synthesize investment research at scale using Python, ChromaDB, and the Claude and OpenAI APIs.',
-    disclaimer:
-      'Note: This project was independently developed using publicly available tools and APIs. No proprietary company data was used or reproduced.',
-    tech: ['Python', 'RAG Pipelines', 'OpenAI API', 'Claude API', 'ChromaDB', 'FastAPI'],
-    link: null,
-    comingSoon: false,
-    visitLabel: 'Private Project',
-  },
+const pageAnim = {
+  initial: { opacity: 0, y: 12 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.45, ease: 'easeOut' } },
+  exit:    { opacity: 0, y: -6,  transition: { duration: 0.15, ease: 'easeIn' } },
 }
 
-const TAG_COLORS = [
-  'bg-rose-100 text-rose-700',
-  'bg-amber-100 text-amber-700',
-  'bg-emerald-100 text-emerald-700',
-  'bg-sky-100 text-sky-700',
-  'bg-violet-100 text-violet-700',
-  'bg-orange-100 text-orange-700',
-  'bg-pink-100 text-pink-700',
-  'bg-teal-100 text-teal-700',
-]
-
-function tagColor(tag, i) {
-  if (tag === 'Coming Soon') return 'bg-gray-100 text-gray-500'
-  return TAG_COLORS[i % TAG_COLORS.length]
-}
-
-const EMOJI = {
-  vanity: '🪞',
-  bookshelf: '📚',
-  laptop: '👋',
-  plant: '🌿',
-  record: '🎵',
-  medicine: '💊',
-  filingcabinet: '🗂️',
-}
-
-// ─── Project Card ─────────────────────────────────────────────────────────────
-function ProjectCard({ project, onClose }) {
+function Lily({ style }) {
   return (
-    <motion.div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      onClick={onClose}
-    >
-      <motion.div
-        className="absolute inset-0 bg-black/45 backdrop-blur-sm"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-      />
-      <motion.div
-        className="relative z-10 rounded-3xl shadow-2xl p-6 sm:p-8 max-w-sm w-full border-2"
-        style={{
-          background: 'linear-gradient(135deg, #fef9f0 0%, #fdf4e3 100%)',
-          borderColor: '#e8c87a',
-          fontFamily: "'Nunito', sans-serif",
-        }}
-        initial={{ scale: 0.72, opacity: 0, y: 30 }}
-        animate={{ scale: 1, opacity: 1, y: 0 }}
-        exit={{ scale: 0.72, opacity: 0, y: 30 }}
-        transition={{ type: 'spring', damping: 22, stiffness: 300 }}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm transition-all hover:scale-110"
-          style={{ background: '#f0d890', color: '#8b6a10' }}
-        >
-          ✕
-        </button>
-        <div className="text-4xl mb-2">{EMOJI[project.id]}</div>
-        <h2
-          className="font-bold mb-2"
-          style={{ fontFamily: "'Caveat', cursive", fontSize: '1.9rem', color: '#7a4f10', lineHeight: 1.1 }}
-        >
-          {project.title}
-        </h2>
-        <p style={{ color: '#8b6a3a', fontSize: '0.875rem', lineHeight: 1.65 }} className="mb-3">
-          {project.description}
-        </p>
-        {project.disclaimer && (
-          <p style={{ color: '#a08868', fontSize: '0.75rem', lineHeight: 1.6, fontStyle: 'italic' }} className="mb-3">
-            {project.disclaimer}
-          </p>
-        )}
-        {project.tech.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 mb-5">
-            {project.tech.map((tag, i) => (
-              <span key={tag} className={`text-xs font-semibold px-2.5 py-1 rounded-full ${tagColor(tag, i)}`}>
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
-        {project.links ? (
-          <div className="flex gap-2 mt-1">
-            {project.links.map((lnk) => (
-              <a
-                key={lnk.label}
-                href={lnk.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 py-2.5 rounded-xl font-semibold text-sm text-center transition-all hover:scale-[1.02] block"
-                style={{ background: 'linear-gradient(135deg,#f4c04a,#e8a030)', color: 'white', boxShadow: '0 2px 12px #f4c04a55' }}
-              >
-                {lnk.label} →
-              </a>
-            ))}
-          </div>
-        ) : project.comingSoon ? (
-          <button
-            disabled
-            className="w-full py-2.5 rounded-xl font-semibold text-sm cursor-not-allowed"
-            style={{ background: '#f5ead8', color: '#c4a060', border: '1.5px dashed #d4b070' }}
-          >
-            Coming Soon ✨
-          </button>
-        ) : project.link ? (
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block w-full py-2.5 rounded-xl font-semibold text-sm text-center transition-all hover:scale-[1.02]"
-            style={{ background: 'linear-gradient(135deg,#f4c04a,#e8a030)', color: 'white', boxShadow: '0 2px 12px #f4c04a55' }}
-          >
-            {project.visitLabel} →
-          </a>
-        ) : (
-          <button
-            disabled
-            className="w-full py-2.5 rounded-xl font-semibold text-sm cursor-not-allowed"
-            style={{ background: '#f0e0c0', color: '#c4954a', border: '1.5px solid #e0c080' }}
-          >
-            {project.visitLabel}
-          </button>
-        )}
-      </motion.div>
-    </motion.div>
-  )
-}
-
-// ─── Blinking Eyes ────────────────────────────────────────────────────────────
-function BlinkingEyes({ phase }) {
-  const [blink, setBlink] = useState(false)
-  useEffect(() => {
-    if (phase !== 'idle') return
-    const schedule = () => {
-      const delay = 3000 + Math.random() * 3000
-      return setTimeout(() => {
-        setBlink(true)
-        setTimeout(() => {
-          setBlink(false)
-          timeoutRef.current = schedule()
-        }, 140)
-      }, delay)
-    }
-    const timeoutRef = { current: schedule() }
-    return () => clearTimeout(timeoutRef.current)
-  }, [phase])
-
-  if (blink) {
-    return (
-      <>
-        <line x1="-4.5" y1="-5" x2="-1.5" y2="-5" stroke="#4a2a10" strokeWidth="1.8" strokeLinecap="round" />
-        <line x1="1.5" y1="-5" x2="4.5" y2="-5" stroke="#4a2a10" strokeWidth="1.8" strokeLinecap="round" />
-      </>
-    )
-  }
-  return (
-    <>
-      <ellipse cx="-3" cy="-5" rx="2.8" ry="2.8" fill="#3a2010" />
-      <ellipse cx="3" cy="-5" rx="2.8" ry="2.8" fill="#3a2010" />
-      <circle cx="-2" cy="-6" r="1" fill="white" />
-      <circle cx="4" cy="-6" r="1" fill="white" />
-    </>
-  )
-}
-
-// ─── SVG Avatar ───────────────────────────────────────────────────────────────
-function AvatarSVG({ phase }) {
-  return (
-    <motion.g
-      animate={phase === 'idle' ? { y: [0, -3, 0, -1.5, 0] } : {}}
-      transition={phase === 'idle' ? { duration: 3.2, repeat: Infinity, ease: 'easeInOut' } : {}}
-    >
-      <ellipse cx="0" cy="40" rx="14" ry="4" fill="#000" opacity="0.12" />
-      <path d="M-10,10 Q-13,30 -11,40 L11,40 Q13,30 10,10 Q5,14 0,14 Q-5,14 -10,10Z" fill="#f4a0c0" />
-      <path d="M-5,8 Q0,12 5,8" fill="#fddcb5" />
-      <path d="M-10,14 Q-16,18 -14,26 Q-12,28 -10,24 Q-9,18 -8,14Z" fill="#f4a0c0" />
-      <path d="M10,14 Q16,18 14,26 Q12,28 10,24 Q9,18 8,14Z" fill="#f4a0c0" />
-      <circle cx="-13" cy="27" r="3.5" fill="#fddcb5" />
-      <circle cx="13" cy="27" r="3.5" fill="#fddcb5" />
-      <rect x="-7" y="37" width="6" height="12" rx="3" fill="#c07090" />
-      <rect x="1" y="37" width="6" height="12" rx="3" fill="#c07090" />
-      <ellipse cx="-4" cy="49" rx="5.5" ry="3" fill="#7b4f3a" />
-      <ellipse cx="4" cy="49" rx="5.5" ry="3" fill="#7b4f3a" />
-      <rect x="-4" y="4" width="8" height="7" rx="3.5" fill="#fddcb5" />
-      <ellipse cx="0" cy="-5" rx="12" ry="13" fill="#fddcb5" />
-      <ellipse cx="0" cy="-14" rx="12.5" ry="7" fill="#5c3317" />
-      <path d="M-12,-10 Q-15,0 -13,10" stroke="#5c3317" strokeWidth="5" fill="none" strokeLinecap="round" />
-      <path d="M12,-10 Q15,0 13,10" stroke="#5c3317" strokeWidth="5" fill="none" strokeLinecap="round" />
-      <path d="M-9,-17 Q0,-20 9,-17" stroke="#7a4a25" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-      <BlinkingEyes phase={phase} />
-      <circle cx="0" cy="-1" r="1.2" fill="#e8b090" />
-      <ellipse cx="-7" cy="-1" rx="3.5" ry="2.5" fill="#f9b4c0" opacity="0.55" />
-      <ellipse cx="7" cy="-1" rx="3.5" ry="2.5" fill="#f9b4c0" opacity="0.55" />
-      <path d="M-3.5,4 Q0,7.5 3.5,4" stroke="#c07090" strokeWidth="1.8" fill="none" strokeLinecap="round" />
-      <circle cx="9" cy="-15" r="4" fill="#f9c7d4" />
-      <circle cx="9" cy="-15" r="2" fill="#f08090" />
-      <circle cx="4" cy="-17" r="2.5" fill="#f9c7d4" />
-      <circle cx="4" cy="-17" r="1.2" fill="#f08090" />
-    </motion.g>
-  )
-}
-
-// ─── Speech Bubble ────────────────────────────────────────────────────────────
-function SpeechBubble() {
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.6, y: 8 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.6, y: 8 }}
-      transition={{ type: 'spring', damping: 20, stiffness: 280 }}
-      className="pointer-events-none select-none"
-      style={{
-        fontFamily: "'Caveat', cursive",
-        background: 'white',
-        border: '2px solid #f0d4a0',
-        borderRadius: '18px',
-        padding: '8px 14px',
-        fontSize: '1.05rem',
-        fontWeight: 600,
-        color: '#8b5e1a',
-        boxShadow: '0 4px 18px rgba(0,0,0,0.12)',
-        whiteSpace: 'nowrap',
-        position: 'relative',
-      }}
-    >
-      Welcome to Alaina's Stack ✨
-      <div style={{ position:'absolute', bottom:'-9px', left:'50%', transform:'translateX(-50%)', width:0, height:0, borderLeft:'7px solid transparent', borderRight:'7px solid transparent', borderTop:'9px solid white' }} />
-      <div style={{ position:'absolute', bottom:'-11px', left:'50%', transform:'translateX(-50%)', width:0, height:0, borderLeft:'8px solid transparent', borderRight:'8px solid transparent', borderTop:'10px solid #f0d4a0', zIndex:-1 }} />
-    </motion.div>
-  )
-}
-
-// ─── Hover-glow clickable SVG group ──────────────────────────────────────────
-function ClickableObj({ id, onSelect, isComingSoon, glowColor, children }) {
-  const [hovered, setHovered] = useState(false)
-  return (
-    <motion.g
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onClick={(e) => { e.stopPropagation(); onSelect(id) }}
-      style={{ cursor: 'pointer' }}
-      animate={hovered ? { filter: `drop-shadow(0 0 12px ${glowColor})` } : { filter: 'drop-shadow(0 0 0px transparent)' }}
-      transition={{ duration: 0.25 }}
-    >
-      <motion.g
-        animate={
-          isComingSoon
-            ? { opacity: [0.5, 0.65, 0.5] }
-            : hovered
-            ? { scale: 1.04 }
-            : { scale: 1, opacity: 1 }
-        }
-        transition={
-          isComingSoon
-            ? { duration: 2.8, repeat: Infinity, ease: 'easeInOut' }
-            : { duration: 0.18 }
-        }
-        style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
-      >
-        {children}
-      </motion.g>
-    </motion.g>
-  )
-}
-
-// ─── Animated lamp flicker ────────────────────────────────────────────────────
-function LampGlow() {
-  return (
-    <motion.ellipse
-      cx="942" cy="360" rx="90" ry="70"
-      fill="url(#lampGlow)"
-      animate={{ opacity: [0.4, 0.75, 0.55, 0.8, 0.4] }}
-      transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
-    />
-  )
-}
-
-// ─── THE BEDROOM SCENE ────────────────────────────────────────────────────────
-function BedroomScene({ onSelect, avatarPhase }) {
-  return (
-    <svg
-      viewBox="0 0 1000 640"
-      xmlns="http://www.w3.org/2000/svg"
-      style={{ width: '100%', height: '100%', display: 'block' }}
-      preserveAspectRatio="xMidYMid slice"
-    >
-      <defs>
-        <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#f9edd8" />
-          <stop offset="100%" stopColor="#f0dfc0" />
-        </linearGradient>
-        <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#c8945c" />
-          <stop offset="100%" stopColor="#a87438" />
-        </linearGradient>
-        <radialGradient id="lampGlow" cx="50%" cy="40%" r="60%">
-          <stop offset="0%" stopColor="#ffe090" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="#ffe090" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id="rugGrad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#d4a0b8" />
-          <stop offset="100%" stopColor="#b47890" />
-        </radialGradient>
-        <linearGradient id="mirrorRefl" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#e8f0ff" stopOpacity="0.7" />
-          <stop offset="40%" stopColor="#f8f0ff" stopOpacity="0.5" />
-          <stop offset="100%" stopColor="#fff8e8" stopOpacity="0.3" />
-        </linearGradient>
-        <radialGradient id="laptopGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#ffb8d0" stopOpacity="0.6" />
-          <stop offset="100%" stopColor="#ffb8d0" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="cozyScreenGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#fff0f5" />
-          <stop offset="100%" stopColor="#fde8d8" />
-        </linearGradient>
-        <linearGradient id="windowLight2" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#c8e8ff" stopOpacity="0.5" />
-          <stop offset="100%" stopColor="#f0f8ff" stopOpacity="0.2" />
-        </linearGradient>
-      </defs>
-
-      {/* === WALL === */}
-      <rect x="0" y="0" width="1000" height="640" fill="url(#wallGrad)" />
-      {Array.from({ length: 16 }).map((_, row) =>
-        Array.from({ length: 34 }).map((_, col) => (
-          <rect
-            key={`wp-${row}-${col}`}
-            x={col * 30 + (row % 2) * 15} y={row * 32} width="8" height="8"
-            fill="#e8c8a0" opacity="0.18"
-            transform={`rotate(45 ${col * 30 + (row % 2) * 15 + 4} ${row * 32 + 4})`}
-          />
-        ))
-      )}
-
-      {/* === FLOOR === */}
-      <polygon points="0,410 1000,370 1000,640 0,640" fill="url(#floorGrad)" />
-      {[0,1,2,3,4,5].map(i => (
-        <line key={`fb-${i}`} x1="0" y1={411+i*40} x2="1000" y2={371+i*40} stroke="#9a6230" strokeWidth="1.5" opacity="0.25" />
-      ))}
-      {[120,280,450,600,760,900].map((x,i) => (
-        <line key={`fv-${i}`} x1={x} y1="410" x2={x} y2="640" stroke="#9a6230" strokeWidth="0.8" opacity="0.15" />
-      ))}
-      <polygon points="0,410 1000,370 1000,385 0,425" fill="#d4b888" opacity="0.5" />
-
-      {/* Rug */}
-      <ellipse cx="500" cy="515" rx="295" ry="82" fill="url(#rugGrad)" opacity="0.65" />
-      <ellipse cx="500" cy="515" rx="278" ry="70" fill="none" stroke="#c890a8" strokeWidth="2.2" opacity="0.5" />
-      <ellipse cx="500" cy="515" rx="250" ry="58" fill="none" stroke="#d8a8c0" strokeWidth="1.5" opacity="0.35" />
-      {Array.from({length:18}).map((_,i) => (
-        <line key={`rf-${i}`} x1={210+i*18} y1="597" x2={208+i*18} y2="609" stroke="#c890a8" strokeWidth="1.5" opacity="0.4" />
-      ))}
-
-      {/* === WINDOW === */}
-      <rect x="390" y="22" width="220" height="195" rx="10" fill="#c8b090" />
-      <rect x="400" y="32" width="200" height="175" rx="7" fill="#dceeff" opacity="0.85" />
-      <rect x="400" y="32" width="200" height="175" rx="7" fill="url(#windowLight2)" />
-      <ellipse cx="440" cy="75" rx="25" ry="12" fill="white" opacity="0.5" />
-      <ellipse cx="455" cy="68" rx="18" ry="12" fill="white" opacity="0.5" />
-      <ellipse cx="425" cy="70" rx="16" ry="10" fill="white" opacity="0.4" />
-      <ellipse cx="540" cy="100" rx="22" ry="10" fill="white" opacity="0.4" />
-      <ellipse cx="555" cy="94" rx="15" ry="10" fill="white" opacity="0.4" />
-      <line x1="500" y1="32" x2="500" y2="207" stroke="#c8b090" strokeWidth="4" />
-      <line x1="400" y1="120" x2="600" y2="120" stroke="#c8b090" strokeWidth="4" />
-      <rect x="386" y="205" width="228" height="12" rx="4" fill="#d4b888" />
-      <path d="M378,14 Q368,75 382,155 Q370,198 385,225 L385,14Z" fill="#f0a0b8" />
-      <path d="M622,14 Q632,75 618,155 Q630,198 615,225 L615,14Z" fill="#f0a0b8" />
-      <path d="M378,14 Q374,50 380,90" stroke="#d88090" strokeWidth="1.5" fill="none" />
-      <path d="M622,14 Q626,50 620,90" stroke="#d88090" strokeWidth="1.5" fill="none" />
-      <ellipse cx="384" cy="155" rx="9" ry="14" fill="#d4788a" />
-      <ellipse cx="616" cy="155" rx="9" ry="14" fill="#d4788a" />
-      <rect x="360" y="8" width="280" height="9" rx="4.5" fill="#c8a468" />
-      <circle cx="360" cy="12.5" r="7" fill="#d8b478" />
-      <circle cx="640" cy="12.5" r="7" fill="#d8b478" />
-      <polygon points="430,207 570,207 640,380 360,380" fill="#fff8e0" opacity="0.06" />
-
-      {/* === BOOKSHELF — left wall, narrower + shorter so vanity is clearly separate === */}
-      <ClickableObj id="bookshelf" onSelect={onSelect} isComingSoon={true} glowColor="#90b8ff">
-        <g transform="translate(812, -60)">
-        {/* Body */}
-        <rect x="10" y="115" width="130" height="220" rx="7" fill="#c8985e" />
-        <rect x="17" y="122" width="116" height="206" rx="4" fill="#faf0e0" />
-        {/* 2 shelves */}
-        <rect x="10" y="194" width="130" height="8" rx="2.5" fill="#b48040" />
-        <rect x="10" y="248" width="130" height="8" rx="2.5" fill="#b48040" />
-        {/* Books row 1 */}
-        {[
-          {x:22,w:13,h:52,c:'#e87878'},{x:37,w:11,h:46,c:'#78a8e8'},{x:50,w:14,h:54,c:'#90d480'},
-          {x:66,w:11,h:48,c:'#e8d068'},{x:79,w:13,h:51,c:'#c890e8'},{x:94,w:11,h:47,c:'#e8a860'},
-          {x:107,w:13,h:52,c:'#68c8d8'},{x:122,w:10,h:46,c:'#e8a8b8'},
-        ].map((b,i) => (
-          <rect key={`b1-${i}`} x={b.x} y={194-b.h+8} width={b.w} height={b.h} rx="2" fill={b.c} />
-        ))}
-        {/* Books row 2 */}
-        {[
-          {x:22,w:16,h:42,c:'#d07858'},{x:40,w:12,h:40,c:'#58a858'},{x:54,w:14,h:44,c:'#8058c8'},
-          {x:70,w:11,h:41,c:'#c8b848'},{x:83,w:13,h:43,c:'#4898c8'},{x:98,w:12,h:40,c:'#c87878'},
-          {x:112,w:14,h:43,c:'#78c898'},
-        ].map((b,i) => (
-          <rect key={`b2-${i}`} x={b.x} y={248-b.h+8} width={b.w} height={b.h} rx="2" fill={b.c} />
-        ))}
-        {/* Top shelf decorations */}
-        <rect x="20" y="122" width="24" height="30" rx="4" fill="#e898a0" opacity="0.85" />
-        <rect x="48" y="127" width="18" height="24" rx="3" fill="#98c8e8" opacity="0.85" />
-        <circle cx="84" cy="135" r="10" fill="#e8d098" opacity="0.8" />
-        <circle cx="84" cy="135" r="6.5" fill="#d8c080" opacity="0.8" />
-        {/* Tiny succulent */}
-        <rect x="102" y="126" width="20" height="15" rx="4" fill="#d4a870" />
-        <ellipse cx="112" cy="125" rx="9" ry="6" fill="#58a038" />
-        <path d="M112,119 Q109,112 112,108 Q115,112 112,119" fill="#489030" />
-        {/* Coming soon badge */}
-        <rect x="22" y="300" width="96" height="22" rx="10" fill="#b8d8f8" opacity="0.75" />
-        <text x="70" y="315" textAnchor="middle" fontSize="10" fill="#3870b0" fontFamily="Nunito,sans-serif" fontWeight="700">coming soon</text>
-        </g>
-      </ClickableObj>
-
-      {/* === FRAMED STOCK CHART — wall art above large filing cabinet === */}
-      {/* Wooden frame */}
-      <rect x="51" y="278" width="90" height="66" rx="6" fill="#c8985e" />
-      <rect x="51" y="278" width="90" height="66" rx="6" fill="none" stroke="#b07838" strokeWidth="2.8" />
-      {/* Inner canvas */}
-      <rect x="57" y="284" width="78" height="54" rx="3" fill="#f5f0e8" />
-      <rect x="57" y="284" width="78" height="54" rx="3" fill="none" stroke="#e0d0b8" strokeWidth="1" />
-      {/* Chart grid */}
-      <line x1="59" y1="324" x2="133" y2="324" stroke="#e8ddd0" strokeWidth="0.9" />
-      <line x1="59" y1="312" x2="133" y2="312" stroke="#e8ddd0" strokeWidth="0.9" />
-      <line x1="59" y1="300" x2="133" y2="300" stroke="#e8ddd0" strokeWidth="0.9" />
-      {/* Area fill under chart line */}
-      <path d="M61,329 L72,324 L83,318 L95,310 L106,304 L118,297 L132,291 L132,332 L61,332Z"
-        fill="#5a9840" opacity="0.14" />
-      {/* Upward trending line */}
-      <polyline points="61,329 72,324 83,318 95,310 106,304 118,297 132,291"
-        stroke="#5a9840" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="132" cy="291" r="3" fill="#5a9840" opacity="0.85" />
-      {/* Hanging nail */}
-      <circle cx="96" cy="278" r="2.5" fill="#a07838" />
-
-      {/* === FILING CABINET — large, fills bottom-left corner === */}
-      <ClickableObj id="filingcabinet" onSelect={onSelect} isComingSoon={false} glowColor="#78b8ff">
-        <g transform="translate(42, 0)">
-        {/* Top ledge */}
-        <rect x="2" y="350" width="144" height="10" rx="5" fill="#d8aa70" />
-        {/* Body */}
-        <rect x="6" y="360" width="130" height="183" rx="7" fill="#c89860" />
-        <rect x="6" y="360" width="130" height="183" rx="7" fill="none" stroke="#b07840" strokeWidth="2" />
-        {/* Drawer 1 */}
-        <rect x="12" y="367" width="118" height="52" rx="4" fill="#b88050" />
-        <rect x="15" y="370" width="112" height="46" rx="3" fill="#c89060" />
-        {/* Drawer 1 handle */}
-        <rect x="48" y="388" width="46" height="10" rx="4" fill="#e0b878" />
-        <line x1="55" y1="393" x2="89" y2="393" stroke="#c8a058" strokeWidth="1.5" />
-        {/* Drawer 1 label tab */}
-        <rect x="15" y="371" width="42" height="8" rx="2" fill="#f8f0e0" opacity="0.75" />
-        {/* Drawer 2 */}
-        <rect x="12" y="424" width="118" height="52" rx="4" fill="#b88050" />
-        <rect x="15" y="427" width="112" height="46" rx="3" fill="#c89060" />
-        {/* Drawer 2 handle */}
-        <rect x="48" y="445" width="46" height="10" rx="4" fill="#e0b878" />
-        <line x1="55" y1="450" x2="89" y2="450" stroke="#c8a058" strokeWidth="1.5" />
-        {/* Drawer 2 label tab */}
-        <rect x="15" y="428" width="42" height="8" rx="2" fill="#f8f0e0" opacity="0.75" />
-        {/* Drawer 3 */}
-        <rect x="12" y="481" width="118" height="52" rx="4" fill="#b88050" />
-        <rect x="15" y="484" width="112" height="46" rx="3" fill="#c89060" />
-        {/* Drawer 3 handle */}
-        <rect x="48" y="502" width="46" height="10" rx="4" fill="#e0b878" />
-        <line x1="55" y1="507" x2="89" y2="507" stroke="#c8a058" strokeWidth="1.5" />
-        {/* Drawer 3 label tab */}
-        <rect x="15" y="485" width="42" height="8" rx="2" fill="#f8f0e0" opacity="0.75" />
-        {/* Feet */}
-        <rect x="10" y="537" width="16" height="6" rx="3" fill="#a07040" />
-        <rect x="120" y="537" width="16" height="6" rx="3" fill="#a07040" />
-        </g>
-      </ClickableObj>
-
-      {/* === VANITY / MIRROR — smaller, right of bookshelf, no overlap === */}
-      <ClickableObj id="vanity" onSelect={onSelect} isComingSoon={false} glowColor="#ffb0cc">
-        <g transform="translate(60, 0)">
-        {/* Vanity table */}
-        <rect x="150" y="330" width="135" height="18" rx="6" fill="#d8a870" />
-        <rect x="158" y="348" width="15" height="62" rx="5" fill="#c89050" />
-        <rect x="257" y="348" width="15" height="62" rx="5" fill="#c89050" />
-        {/* Surface items */}
-        {/* Perfume */}
-        <rect x="170" y="309" width="16" height="23" rx="4" fill="#d8c8f0" opacity="0.88" />
-        <rect x="174" y="303" width="9" height="8" rx="2.5" fill="#c8b8e0" />
-        <rect x="176.5" y="297" width="4" height="7" rx="1.5" fill="#b0a0d0" />
-        {/* Small round mirror on table */}
-        <circle cx="208" cy="320" r="12" fill="#b8d0e8" opacity="0.55" />
-        <circle cx="208" cy="320" r="10" fill="url(#mirrorRefl)" />
-        <circle cx="208" cy="320" r="12" fill="none" stroke="#d8a870" strokeWidth="2.2" />
-        {/* Makeup palette */}
-        <rect x="220" y="315" width="38" height="19" rx="4" fill="#f0b0c0" />
-        {[0,1,2,3].map(i => (
-          <circle key={`p-${i}`} cx={227+i*9} cy="324" r="3.8"
-            fill={['#f07878','#e870c0','#7888e8','#e8d070'][i]} />
-        ))}
-        {/* Skincare bottle */}
-        <rect x="157" y="310" width="11" height="22" rx="4" fill="#b8e8d0" opacity="0.92" />
-        <rect x="159" y="304" width="8" height="7" rx="3" fill="#98c8b0" />
-        {/* BIG MIRROR FRAME */}
-        <rect x="157" y="138" width="120" height="190" rx="12" fill="#d4a870" />
-        <rect x="164" y="145" width="106" height="176" rx="8" fill="url(#mirrorRefl)" />
-        {/* Mirror shine */}
-        <path d="M170,153 L182,161 L166,196 L156,191Z" fill="white" opacity="0.12" />
-        {/* Frame border */}
-        <rect x="157" y="138" width="120" height="190" rx="12" fill="none" stroke="#e4c068" strokeWidth="3" />
-        {/* Corner ornaments */}
-        {[[157,138],[277,138],[157,328],[277,328]].map(([cx,cy],i) => (
-          <circle key={`orn-${i}`} cx={cx} cy={cy} r="5.5" fill="#edd070" />
-        ))}
-        {/* Fairy lights around mirror */}
-        {Array.from({length:16}).map((_,i) => {
-          const angle = (i/16)*Math.PI*2
-          const px = 217 + 68*Math.cos(angle)
-          const py = 233 + 100*Math.sin(angle)
-          return (
-            <motion.circle key={`fl-${i}`} cx={px} cy={py} r="3"
-              fill={['#ffe090','#ffc0d0','#b8e0ff','#c8ffd0','#e8c0ff'][i%5]}
-              animate={{ opacity:[0.3,1,0.3] }}
-              transition={{ duration:1.4+(i*0.13), repeat:Infinity, ease:'easeInOut', delay:i*0.09 }} />
-          )
-        })}
-        {/* Vanity stool */}
-        <ellipse cx="205" cy="455" rx="32" ry="11" fill="#f0b0c8" />
-        <rect x="192" y="440" width="11" height="24" rx="5" fill="#d89090" />
-        <rect x="214" y="440" width="11" height="24" rx="5" fill="#d89090" />
-        <ellipse cx="205" cy="438" rx="32" ry="11" fill="#f8c0d8" />
-        <ellipse cx="205" cy="438" rx="26" ry="8" fill="none" stroke="#e0a8c0" strokeWidth="1.5" />
-        </g>
-      </ClickableObj>
-
-      {/* === MEDICINE CABINET === */}
-      <ClickableObj id="medicine" onSelect={onSelect} isComingSoon={false} glowColor="#a8ff88">
-        <g transform="translate(-774, 0)">
-        <rect x="822" y="72" width="148" height="172" rx="9" fill="#d8c0a0" />
-        <rect x="831" y="80" width="130" height="156" rx="6" fill="#f8f4ec" />
-        <rect x="822" y="72" width="148" height="172" rx="9" fill="none" stroke="#c4a060" strokeWidth="2.8" />
-        <line x1="896" y1="72" x2="896" y2="244" stroke="#c4a060" strokeWidth="1.8" />
-        <rect x="835" y="95" width="26" height="44" rx="6" fill="#e87838" />
-        <rect x="835" y="89" width="26" height="14" rx="4" fill="#c86020" />
-        <rect x="839" y="106" width="18" height="24" rx="2" fill="white" opacity="0.45" />
-        <text x="848" y="123" textAnchor="middle" fontSize="8" fill="#a84010" fontFamily="sans-serif" fontWeight="bold">Rx</text>
-        <rect x="867" y="100" width="22" height="36" rx="5" fill="#f0f0f0" />
-        <rect x="867" y="94" width="22" height="12" rx="3.5" fill="#d0d0d0" />
-        <rect x="870" y="110" width="16" height="18" rx="2" fill="white" opacity="0.4" />
-        <rect x="900" y="88" width="24" height="48" rx="6" fill="#68a8e8" />
-        <rect x="900" y="82" width="24" height="13" rx="4" fill="#4888c8" />
-        <rect x="903" y="100" width="18" height="28" rx="2" fill="white" opacity="0.38" />
-        <rect x="930" y="96" width="20" height="40" rx="5" fill="#e0c068" />
-        <rect x="930" y="90" width="20" height="11" rx="3.5" fill="#c8a850" />
-        <rect x="933" y="106" width="14" height="22" rx="2" fill="white" opacity="0.38" />
-        <rect x="835" y="156" width="55" height="20" rx="4" fill="#e0e8f0" />
-        <rect x="895" y="158" width="48" height="18" rx="4" fill="#f0e0e8" />
-        <rect x="835" y="186" width="28" height="16" rx="3" fill="#e8c8a0" opacity="0.7" />
-        <rect x="868" y="188" width="22" height="14" rx="3" fill="#c8e0f0" opacity="0.7" />
-        <rect x="895" y="185" width="24" height="17" rx="3" fill="#e8d0f0" opacity="0.7" />
-        <rect x="924" y="187" width="20" height="15" rx="3" fill="#d0e8d0" opacity="0.7" />
-        <circle cx="896" cy="162" r="5" fill="#d8a870" />
-        <rect x="886" y="255" width="20" height="5" rx="2" fill="#e04848" />
-        <rect x="893.5" y="248" width="5" height="20" rx="2" fill="#e04848" />
-        </g>
-      </ClickableObj>
-
-      {/* === SMALL SHELF under medicine cabinet === */}
-      <rect x="48" y="258" width="148" height="13" rx="5" fill="#d4b880" />
-      <rect x="60" y="243" width="20" height="16" rx="4" fill="#f8c8b0" opacity="0.8" />
-      <rect x="84" y="246" width="16" height="13" rx="3" fill="#b0d4f0" opacity="0.8" />
-      <circle cx="112" cy="250" r="8" fill="#f4d4a0" opacity="0.7" />
-      <rect x="124" y="244" width="18" height="15" rx="3" fill="#e0c8f0" opacity="0.7" />
-      <rect x="146" y="246" width="14" height="13" rx="3" fill="#c8e8d0" opacity="0.7" />
-
-      {/* === DESK === */}
-      <rect x="325" y="382" width="350" height="20" rx="7" fill="#d8a870" />
-      <rect x="335" y="400" width="20" height="90" rx="6" fill="#c89050" />
-      <rect x="640" y="400" width="20" height="90" rx="6" fill="#c89050" />
-      <rect x="333" y="400" width="328" height="12" rx="4" fill="#b88040" opacity="0.4" />
-      {/* Pencil cup */}
-      <rect x="593" y="358" width="30" height="27" rx="5" fill="#e8c078" />
-      <line x1="600" y1="358" x2="598" y2="340" stroke="#d06040" strokeWidth="3.5" strokeLinecap="round" />
-      <line x1="608" y1="358" x2="607" y2="338" stroke="#f8f8e8" strokeWidth="3.5" strokeLinecap="round" />
-      <line x1="616" y1="358" x2="617" y2="341" stroke="#4080c0" strokeWidth="3.5" strokeLinecap="round" />
-      {/* Notebook */}
-      <rect x="347" y="366" width="58" height="20" rx="3" fill="#f8b8b8" transform="rotate(-3 347 366)" />
-      <line x1="353" y1="373" x2="398" y2="370" stroke="#e09090" strokeWidth="1.3" />
-      <line x1="353" y1="379" x2="398" y2="376" stroke="#e09090" strokeWidth="1.3" />
-      {/* Coffee mug */}
-      <rect x="433" y="355" width="28" height="30" rx="5" fill="#b87850" />
-      <path d="M461,363 Q473,363 473,374 Q473,385 461,385" stroke="#a86840" strokeWidth="3.5" fill="none" strokeLinecap="round" />
-      <rect x="436" y="348" width="22" height="10" rx="3" fill="#e8d8c0" opacity="0.65" />
-      <motion.path d="M441,348 Q444,340 441,334" stroke="#d8cfc0" strokeWidth="2" fill="none" strokeLinecap="round"
-        animate={{ opacity:[0.2,0.7,0.2] }} transition={{ duration:2.2, repeat:Infinity }} />
-      <motion.path d="M449,346 Q452,338 449,332" stroke="#d8cfc0" strokeWidth="2" fill="none" strokeLinecap="round"
-        animate={{ opacity:[0.6,0.2,0.6] }} transition={{ duration:2.2, repeat:Infinity, delay:0.6 }} />
-
-      {/* === LAPTOP (About Me) === */}
-      <ClickableObj id="laptop" onSelect={onSelect} isComingSoon={false} glowColor="#ffb0d0">
-        <motion.ellipse cx="460" cy="355" rx="95" ry="50" fill="url(#laptopGlow)"
-          animate={{ opacity:[0.2,0.5,0.2] }} transition={{ duration:3.5, repeat:Infinity }} />
-        <rect x="407" y="380" width="136" height="12" rx="4" fill="#e8c8a0" />
-        <rect x="400" y="389" width="150" height="7" rx="3.5" fill="#d8b890" />
-        <rect x="416" y="298" width="118" height="85" rx="7" fill="#e8b8a8" />
-        <rect x="422" y="304" width="106" height="74" rx="5" fill="url(#cozyScreenGrad)" />
-        <text x="446" y="336" fontSize="11" fill="#f4a0b0" opacity="0.8" fontFamily="sans-serif">✦</text>
-        <text x="468" y="322" fontSize="8" fill="#f4c04a" opacity="0.7" fontFamily="sans-serif">✦</text>
-        <text x="492" y="340" fontSize="10" fill="#f4a0b0" opacity="0.6" fontFamily="sans-serif">✦</text>
-        <text x="458" y="358" fontSize="7" fill="#f4c04a" opacity="0.5" fontFamily="sans-serif">✦</text>
-        <text x="475" y="348" fontSize="18" textAnchor="middle" fill="#f08090" opacity="0.85" fontFamily="sans-serif">♥</text>
-        <rect x="416" y="380" width="118" height="6" rx="2.5" fill="#d8a880" />
-        <rect x="416" y="385" width="118" height="9" rx="4" fill="#e8c898" />
-        {[0,1,2,3,4,5].map(i => (
-          <rect key={`k-${i}`} x={420+i*18} y="387" width="13" height="4.5" rx="1.2" fill="#d8b880" />
-        ))}
-        <text x="490" y="312" fontSize="12" fill="#f08090" fontFamily="sans-serif" opacity="0.9">♥</text>
-        <text x="428" y="368" fontSize="10" fill="#f4c04a" fontFamily="sans-serif" opacity="0.85">★</text>
-        <circle cx="475" cy="293" r="5" fill="#e8b0a0" opacity="0.4" />
-      </ClickableObj>
-
-      {/* === RECORD PLAYER DRESSER === */}
-      <ClickableObj id="record" onSelect={onSelect} isComingSoon={true} glowColor="#d0a8ff">
-        <rect x="690" y="285" width="210" height="105" rx="7" fill="#c8985e" />
-        <rect x="680" y="280" width="230" height="12" rx="5" fill="#d8a870" />
-        <rect x="698" y="294" width="90" height="43" rx="4" fill="#b48040" />
-        <circle cx="743" cy="315.5" r="4.5" fill="#d8a870" />
-        <rect x="800" y="294" width="90" height="43" rx="4" fill="#b48040" />
-        <circle cx="845" cy="315.5" r="4.5" fill="#d8a870" />
-        <rect x="698" y="341" width="90" height="38" rx="4" fill="#b48040" />
-        <circle cx="743" cy="360" r="4" fill="#d8a870" />
-        <rect x="800" y="341" width="90" height="38" rx="4" fill="#b48040" />
-        <circle cx="845" cy="360" r="4" fill="#d8a870" />
-        <rect x="716" y="240" width="138" height="44" rx="7" fill="#2e2018" />
-        <motion.g
-          animate={{ rotate: 360 }}
-          transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
-          style={{ transformOrigin: '785px 257px' }}
-        >
-          <circle cx="785" cy="257" r="34" fill="#1c1c1c" />
-          <circle cx="785" cy="257" r="29" fill="#242424" />
-          {[14,19,23,27].map((r,i) => (
-            <circle key={`gr-${i}`} cx="785" cy="257" r={r} fill="none" stroke="#383838" strokeWidth="0.7" />
-          ))}
-          <circle cx="785" cy="257" r="9" fill="#111" />
-          <circle cx="785" cy="257" r="7" fill="#c02828" />
-          <circle cx="785" cy="257" r="4" fill="#d84040" />
-          <circle cx="785" cy="257" r="2" fill="silver" />
-        </motion.g>
-        <line x1="826" y1="244" x2="804" y2="268" stroke="#909090" strokeWidth="3.5" strokeLinecap="round" />
-        <circle cx="826" cy="244" r="5.5" fill="#707070" />
-        <circle cx="803" cy="269" r="3" fill="#888" />
-        <rect x="858" y="214" width="32" height="72" rx="3" fill="#1c1c1c" transform="rotate(4 858 214)" />
-        <rect x="864" y="210" width="32" height="72" rx="3" fill="#b82828" transform="rotate(8 864 210)" />
-        <rect x="870" y="208" width="32" height="72" rx="3" fill="#2838a0" transform="rotate(13 870 208)" />
-        <rect x="720" y="358" width="110" height="24" rx="10" fill="#dcc8f8" opacity="0.75" />
-        <text x="775" y="375" textAnchor="middle" fontSize="11" fill="#7838c0" fontFamily="Nunito,sans-serif" fontWeight="700">coming soon</text>
-      </ClickableObj>
-
-      {/* === PLANT === */}
-      <ClickableObj id="plant" onSelect={onSelect} isComingSoon={false} glowColor="#88ee88">
-        <path d="M840,483 Q830,483 826,505 L843,540 L887,540 L904,505 Q900,483 890,483Z" fill="#d86848" />
-        <ellipse cx="865" cy="483" rx="28" ry="10" fill="#c05838" />
-        <rect x="843" y="534" width="44" height="9" rx="2.5" fill="#b84828" />
-        <ellipse cx="865" cy="483" rx="25" ry="8" fill="#4a3018" />
-        <circle cx="856" cy="483" r="3.5" fill="#888" opacity="0.55" />
-        <circle cx="866" cy="485" r="3" fill="#777" opacity="0.55" />
-        <circle cx="875" cy="482" r="3.5" fill="#888" opacity="0.55" />
-        <motion.g
-          animate={{ rotate: [0, 2.5, 0, -2.5, 0] }}
-          transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ transformOrigin: '865px 483px' }}
-        >
-          <path d="M865,483 Q860,450 855,415 Q850,385 858,358" stroke="#3a7830" strokeWidth="4.5" fill="none" strokeLinecap="round" />
-          <path d="M855,435 Q816,414 811,386 Q834,374 858,406Z" fill="#4a8838" />
-          <path d="M861,404 Q900,382 912,355 Q890,341 860,374Z" fill="#3a7830" />
-          <path d="M857,462 Q820,450 812,426 Q832,415 860,440Z" fill="#54983e" />
-          <path d="M862,378 Q898,360 905,335 Q885,322 860,354Z" fill="#449038" />
-          <path d="M858,358 Q836,330 840,305 Q856,302 866,332Z" fill="#50a040" />
-          <path d="M858,358 Q878,328 884,304 Q866,300 857,332Z" fill="#409038" />
-          <path d="M858,358 Q856,322 860,298 Q868,299 864,330Z" fill="#5aa848" />
-          <path d="M834,405 Q846,398 860,406" stroke="#2a5820" strokeWidth="1.2" fill="none" />
-          <path d="M885,370 Q882,380 863,380" stroke="#2a5820" strokeWidth="1.2" fill="none" />
-        </motion.g>
-      </ClickableObj>
-
-      {/* === STANDING FLOOR LAMP — bottom right, right of plant === */}
-      {/* Lamp shade */}
-      <path d="M911,148 L969,148 L961,180 L919,180Z" fill="#f4d888" />
-      <path d="M911,148 L969,148" stroke="#d8b870" strokeWidth="2.5" />
-      {/* Tall stem to floor */}
-      <rect x="938" y="179" width="8" height="359" rx="4" fill="#e8c870" />
-      {/* Weighted base */}
-      <ellipse cx="942" cy="540" rx="30" ry="9" fill="#c8a860" />
-      <ellipse cx="942" cy="538" rx="23" ry="6" fill="#d8b870" />
-      {/* Glow */}
-      <LampGlow />
-
-      {/* === AVATAR === */}
-      <motion.g
-        animate={{ x: avatarPhase === 'welcome' ? 465 : 480, y: avatarPhase === 'welcome' ? 258 : 490 }}
-        transition={{ type: 'spring', damping: 16, stiffness: 100 }}
-      >
-        <g transform="scale(1.9)">
-          <AvatarSVG phase={avatarPhase} />
-        </g>
-      </motion.g>
-
-      {/* === AMBIENT SPARKLES === */}
-      {[{x:225,y:55},{x:348,y:98},{x:688,y:48},{x:772,y:75},{x:170,y:380},{x:580,y:30}].map((s,i) => (
-        <motion.text key={`sp-${i}`} x={s.x} y={s.y} fontSize="13" fill="#eed888" opacity="0.5"
-          textAnchor="middle"
-          animate={{ opacity:[0.2,0.75,0.2], scale:[0.8,1.15,0.8] }}
-          transition={{ duration:2.2+i*0.4, repeat:Infinity, ease:'easeInOut', delay:i*0.35 }}
-          style={{ transformBox:'fill-box', transformOrigin:'center' }}
-        >✦</motion.text>
-      ))}
+    <svg viewBox="0 0 200 280" fill="none" style={{ pointerEvents: 'none', ...style }}>
+      <path d="M100,270 C98,240 94,210 96,180 C98,152 104,130 100,100" stroke="#c4b89a" strokeWidth="1.8" strokeLinecap="round"/>
+      <path d="M97,200 C80,188 62,176 56,160 C70,158 90,172 97,200Z" stroke="#c4b89a" strokeWidth="1.2" fill="rgba(196,184,154,0.08)"/>
+      <path d="M98,196 C82,190 76,184 74,174" stroke="#c4b89a" strokeWidth="0.8" fill="none" opacity="0.6"/>
+      <path d="M100,163 C118,150 136,138 142,122 C128,120 108,134 100,163Z" stroke="#c4b89a" strokeWidth="1.2" fill="rgba(196,184,154,0.08)"/>
+      <path d="M101,161 C118,152 126,146 128,136" stroke="#c4b89a" strokeWidth="0.8" fill="none" opacity="0.6"/>
+      <path d="M100,100 C78,78 62,50 66,26 C80,30 95,60 100,100Z" stroke="#c4b89a" strokeWidth="1.3" fill="rgba(196,184,154,0.1)"/>
+      <path d="M100,100 C122,78 138,50 134,26 C120,30 105,60 100,100Z" stroke="#c4b89a" strokeWidth="1.3" fill="rgba(196,184,154,0.1)"/>
+      <path d="M100,100 C70,94 42,88 28,70 C38,58 66,70 100,100Z" stroke="#c4b89a" strokeWidth="1.3" fill="rgba(196,184,154,0.1)"/>
+      <path d="M100,100 C130,94 158,88 172,70 C162,58 134,70 100,100Z" stroke="#c4b89a" strokeWidth="1.3" fill="rgba(196,184,154,0.1)"/>
+      <path d="M100,100 C84,70 78,42 88,20 C100,26 106,56 100,100Z" stroke="#c4b89a" strokeWidth="1.3" fill="rgba(196,184,154,0.1)"/>
+      <path d="M100,100 C116,70 122,42 112,20 C100,26 94,56 100,100Z" stroke="#c4b89a" strokeWidth="1.3" fill="rgba(196,184,154,0.1)"/>
+      <circle cx="100" cy="100" r="6" stroke="#c4b89a" strokeWidth="1.2" fill="rgba(196,184,154,0.18)"/>
+      <line x1="100" y1="94" x2="97" y2="82" stroke="#c4b89a" strokeWidth="1" strokeLinecap="round"/>
+      <circle cx="97" cy="80" r="2.5" fill="#c4b89a" opacity="0.42"/>
+      <line x1="100" y1="94" x2="105" y2="83" stroke="#c4b89a" strokeWidth="1" strokeLinecap="round"/>
+      <circle cx="106" cy="81" r="2" fill="#c4b89a" opacity="0.38"/>
+      <line x1="100" y1="94" x2="93" y2="85" stroke="#c4b89a" strokeWidth="1" strokeLinecap="round"/>
+      <circle cx="92" cy="84" r="2" fill="#c4b89a" opacity="0.38"/>
     </svg>
   )
 }
 
-// ─── MAIN APP ─────────────────────────────────────────────────────────────────
-export default function App() {
-  const [selected, setSelected] = useState(null)
-  const [avatarPhase, setAvatarPhase] = useState('welcome')
-  const [showBubble, setShowBubble] = useState(true)
-  const containerRef = useRef(null)
+function ImgSlot() {
+  return (
+    <div style={{
+      width: 148, flexShrink: 0, alignSelf: 'stretch',
+      border: '1.5px dashed #cfc0a8', borderRadius: 8,
+      background: 'rgba(196,184,154,.05)',
+      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8,
+    }}>
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <rect x="2" y="5" width="18" height="13" rx="2.5" stroke="#c4b89a" strokeWidth="1.3"/>
+        <circle cx="7.5" cy="10" r="2" stroke="#c4b89a" strokeWidth="1"/>
+        <path d="M2 15 l4-4 4 4 4-5 6 5" stroke="#c4b89a" strokeWidth="1.1" fill="none" strokeLinejoin="round"/>
+      </svg>
+      <span style={{ fontSize: 10, color: '#c4b89a', textAlign: 'center', lineHeight: 1.5, fontFamily: "'Mulish',sans-serif" }}>
+        Drop a screenshot<br/>or browse files
+      </span>
+    </div>
+  )
+}
 
-  useEffect(() => {
-    const t = setTimeout(() => {
-      setShowBubble(false)
-      setAvatarPhase('idle')
-    }, 3500)
-    return () => clearTimeout(t)
-  }, [])
+function Tag({ label }) {
+  return (
+    <span style={{
+      fontSize: 10, fontWeight: 700, letterSpacing: '.07em', textTransform: 'uppercase',
+      color: 'var(--accent)', border: '1px solid var(--accent)',
+      borderRadius: 999, padding: '3px 9px', whiteSpace: 'nowrap',
+    }}>{label}</span>
+  )
+}
 
-  const dismissWelcome = () => {
-    if (avatarPhase === 'welcome') {
-      setShowBubble(false)
-      setAvatarPhase('idle')
-    }
-  }
+function Btn({ href, label, filled = false }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" style={{
+      display: 'inline-flex', alignItems: 'center',
+      fontSize: 10, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase',
+      padding: '5px 13px', borderRadius: 999, textDecoration: 'none', whiteSpace: 'nowrap',
+      ...(filled ? { background: 'var(--ink)', color: 'var(--paper)' }
+                 : { border: '1.5px solid var(--ink)', color: 'var(--ink)' }),
+    }}>{label}</a>
+  )
+}
 
-  const handleRoomClick = () => {
-    dismissWelcome()
-    if (selected) setSelected(null)
-  }
+function Dot({ color = 'var(--accent)', glow }) {
+  return (
+    <span style={{
+      width: 7, height: 7, borderRadius: '50%', background: color,
+      flexShrink: 0, display: 'inline-block',
+      boxShadow: glow ? `0 0 0 3px ${glow}` : undefined,
+    }}/>
+  )
+}
 
-  const handleSelect = (id) => {
-    dismissWelcome()
-    setSelected(id)
-  }
+// ── COVER ─────────────────────────────────────────────────────────────────────
 
-  const getBubbleStyle = () => {
-    if (!containerRef.current) return { left: '50%', top: '35%', transform: 'translateX(-50%)' }
-    const rect = containerRef.current.getBoundingClientRect()
-    const svgX = 465, svgY = 165
-    const scaleX = rect.width / 1000
-    const scaleY = rect.height / 640
-    return {
-      left: `${svgX * scaleX}px`,
-      top: `${svgY * scaleY}px`,
-      transform: 'translateX(-50%)',
-      position: 'absolute',
-    }
-  }
+function CoverTab() {
+  return (
+    <motion.div key="cover" {...pageAnim} style={{
+      height: '100%', display: 'flex', gap: 32,
+      alignItems: 'flex-start', position: 'relative', overflow: 'hidden',
+    }}>
+      {/* left lockup */}
+      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 11, letterSpacing: '.28em', textTransform: 'uppercase', color: 'var(--accent)', fontWeight: 600, marginBottom: 12 }}>
+          <span style={{ width: 30, height: 1, background: 'var(--accent)', display: 'inline-block' }}/>
+          2026 · AI Solutions
+        </div>
+
+        <h1 style={{ margin: '0 0 6px', lineHeight: .82, fontWeight: 400 }}>
+          <span style={{ display: 'block', fontFamily: "'Cormorant Garamond',serif", fontWeight: 700, fontSize: 'clamp(58px,8vw,108px)', letterSpacing: '-.01em', textTransform: 'uppercase', color: 'var(--ink)' }}>
+            Port<span style={{ fontFamily: "'Tangerine',cursive", fontWeight: 700, textTransform: 'none', fontSize: '1.18em', letterSpacing: 0, color: 'var(--accent)', marginLeft: '.04em' }}>folio</span>
+          </span>
+        </h1>
+
+        <div style={{ fontFamily: "'Tangerine',cursive", fontWeight: 700, fontSize: 'clamp(44px,5.2vw,66px)', lineHeight: .9, color: 'var(--ink)', marginBottom: 14 }}>
+          Alaina Griffiths
+        </div>
+
+        <p style={{ margin: '0 0 18px', fontFamily: "'Cormorant Garamond',serif", fontStyle: 'italic', fontSize: 19, color: 'var(--muted)', maxWidth: '28ch', lineHeight: 1.4 }}>
+          Building AI tools where there is a need.
+        </p>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 16 }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 11, fontWeight: 700, letterSpacing: '.06em', padding: '7px 15px', borderRadius: 999, background: 'var(--ink)', color: 'var(--paper)' }}>
+            <Dot color="#9cc49a" glow="rgba(156,196,154,.25)"/>Open to Work
+          </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', fontSize: 11, fontWeight: 700, letterSpacing: '.06em', padding: '7px 15px', borderRadius: 999, border: '1.5px solid var(--ink)', color: 'var(--ink)' }}>
+            Open to Relocation
+          </span>
+        </div>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 16px', fontSize: 11, fontWeight: 700, letterSpacing: '.18em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: 20 }}>
+          <span>Claude</span><span style={{ color: 'var(--accent)' }}>·</span>
+          <span>Python</span><span style={{ color: 'var(--accent)' }}>·</span>
+          <span>APIs</span><span style={{ color: 'var(--accent)' }}>·</span>
+          <span>Vercel</span>
+        </div>
+
+        <div style={{ paddingTop: 16, borderTop: '1px solid var(--line)', display: 'flex', flexWrap: 'wrap', gap: '4px 16px', fontSize: 13 }}>
+          <a href="mailto:alainagriffiths01@gmail.com" style={{ color: 'var(--ink)', textDecoration: 'none', borderBottom: '1px solid var(--accent)', paddingBottom: 1 }}>
+            alainagriffiths01@gmail.com
+          </a>
+          <span style={{ color: 'var(--line)' }}>/</span>
+          <a href="https://www.linkedin.com/in/alaina-griffiths" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ink)', textDecoration: 'none', borderBottom: '1px solid var(--accent)', paddingBottom: 1 }}>
+            linkedin.com/in/alaina-griffiths
+          </a>
+        </div>
+      </div>
+
+      {/* right: polaroid */}
+      <div style={{ flexShrink: 0, position: 'relative', marginTop: 10, marginRight: 16 }}>
+        <div style={{ position: 'absolute', top: -14, left: '50%', transform: 'translateX(-50%) rotate(-3deg)', width: 110, height: 30, background: 'rgba(214,205,186,.55)', border: '1px solid rgba(180,168,144,.4)', boxShadow: '0 1px 3px rgba(0,0,0,.12)', zIndex: 3 }}/>
+        <div style={{ background: '#fffdf8', padding: '12px 12px 48px', borderRadius: 2, boxShadow: '0 16px 30px -12px rgba(60,50,38,.5)', transform: 'rotate(2.5deg)', width: 224 }}>
+          <img src={headshot} alt="Alaina Griffiths" style={{ display: 'block', width: '100%', height: 216, objectFit: 'cover', objectPosition: 'center 20%', filter: 'contrast(1.02)' }}/>
+          <div style={{ textAlign: 'center', marginTop: 12, fontFamily: "'Tangerine',cursive", fontWeight: 700, fontSize: 26, lineHeight: 1, color: '#3a332b' }}>
+            Alaina · UH '26
+          </div>
+        </div>
+      </div>
+
+      {/* lily — bottom right */}
+      <Lily style={{ position: 'absolute', bottom: -70, right: -10, width: 190, opacity: 0.87 }}/>
+    </motion.div>
+  )
+}
+
+// ── ABOUT ─────────────────────────────────────────────────────────────────────
+
+function AboutTab() {
+  const bg = [
+    { title: 'B.S. Nutritional Sciences', sub: 'University of Houston · 2026' },
+    { title: 'EMT', sub: 'Global Medical Response (AMR)' },
+    { title: 'AI Intern', sub: 'Beehive Investments' },
+    { title: 'Tutor', sub: 'Hashim Learning Center' },
+    { title: 'Greeter', sub: 'Hillstone Restaurant Group' },
+  ]
+  const roles = ['Solutions Engineer', 'Forward Deployed Engineer', 'Claude Corps Fellowship', 'AI Engineer']
 
   return (
-    <div
-      className="relative w-screen h-screen overflow-hidden"
-      style={{ background: '#1a0f07' }}
-      onClick={handleRoomClick}
-    >
-      <div ref={containerRef} className="absolute inset-0 w-full h-full">
-        <BedroomScene onSelect={handleSelect} avatarPhase={avatarPhase} />
+    <motion.div key="about" {...pageAnim} style={{ height: '100%', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+      {/* header */}
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, marginBottom: 18, flexShrink: 0 }}>
+        <span style={{ fontFamily: "'Tangerine',cursive", fontWeight: 700, fontSize: 58, lineHeight: .7, color: 'var(--accent)' }}>About</span>
+        <span style={{ fontFamily: "'Mulish',sans-serif", fontStyle: 'italic', fontSize: 17, color: 'var(--muted)' }}>· me, the builder.</span>
+        <span style={{ flex: 1, height: 1, background: 'var(--line)', alignSelf: 'center', display: 'block' }}/>
       </div>
 
-      <AnimatePresence>
-        {showBubble && (
-          <div style={getBubbleStyle()}>
-            <SpeechBubble />
+      {/* two-column body */}
+      <div style={{ flex: 1, minHeight: 0, display: 'flex', gap: 44, overflow: 'hidden' }}>
+
+        {/* left: bio */}
+        <div style={{ flex: '0 0 57%', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+          <h3 style={{ margin: '0 0 8px', fontFamily: "'Mulish',sans-serif", fontWeight: 600, fontSize: 11, letterSpacing: '.22em', textTransform: 'uppercase', color: 'var(--accent)', flexShrink: 0 }}>Bio</h3>
+          <p style={{ margin: '0 0 13px', fontFamily: "'Mulish',sans-serif", fontWeight: 300, fontSize: 13, lineHeight: 1.72, letterSpacing: '.004em', color: '#2a2520', flexShrink: 0 }}>
+            Before I learned to build software, I learned to read people. As a college student figuring out adulthood, I found myself in a variety of roles. Every profession, from EMT shifts to restaurant floors to tutoring sessions, is about determining what someone truly needs and acting quickly to meet them there.
+          </p>
+          <p style={{ margin: 0, fontFamily: "'Mulish',sans-serif", fontWeight: 300, fontSize: 13, lineHeight: 1.72, letterSpacing: '.004em', color: '#2a2520', flexShrink: 0 }}>
+            While obtaining my Nutrition degree at the University of Houston, the development of AI was immediately apparent. My curiosity taught me how to prompt, build, learn, and develop. I discovered a field with powerful potential, and the only restriction was my creativity. The projects all addressed a genuine need of mine or my friends — a website for a friend with a lovely small business idea, a recipe app because I kept emailing myself grocery receipts and forgetting what to cook, a financial research tool because I wanted to know what credible analysts were really saying.
+          </p>
+        </div>
+
+        {/* right: background + looking for */}
+        <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 22, overflow: 'hidden' }}>
+          <div style={{ flexShrink: 0 }}>
+            <h3 style={{ margin: '0 0 12px', fontFamily: "'Mulish',sans-serif", fontWeight: 600, fontSize: 11, letterSpacing: '.22em', textTransform: 'uppercase', color: 'var(--accent)' }}>Background</h3>
+            <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {bg.map(({ title, sub }) => (
+                <li key={title} style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+                  <span style={{ fontFamily: "'Mulish',sans-serif", fontSize: 14.5, fontWeight: 600, color: 'var(--ink)', lineHeight: 1.2 }}>{title}</span>
+                  <span style={{ fontSize: 11.5, color: 'var(--muted)' }}>{sub}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div style={{ flexShrink: 0 }}>
+            <h3 style={{ margin: '0 0 10px', fontFamily: "'Mulish',sans-serif", fontWeight: 600, fontSize: 11, letterSpacing: '.22em', textTransform: 'uppercase', color: 'var(--accent)' }}>Currently looking for</h3>
+            <ul style={{ listStyle: 'none', margin: '0 0 12px', padding: 0, display: 'flex', flexDirection: 'column', gap: 7 }}>
+              {roles.map(r => (
+                <li key={r} style={{ fontFamily: "'Mulish',sans-serif", fontWeight: 300, fontSize: 14, letterSpacing: '.004em', color: '#2a2520', display: 'flex', gap: 8, alignItems: 'baseline' }}>
+                  <span style={{ color: 'var(--accent)', flexShrink: 0 }}>·</span>{r}
+                </li>
+              ))}
+            </ul>
+            <p style={{ margin: 0, fontFamily: "'Mulish',sans-serif", fontWeight: 300, fontSize: 13, lineHeight: 1.6, color: '#2a2520' }}>
+              Open to relocation, with a preference for{' '}
+              <strong style={{ color: 'var(--ink)', fontWeight: 600 }}>San Francisco</strong>{' '}
+              &amp; <strong style={{ color: 'var(--ink)', fontWeight: 600 }}>Chicago</strong>.
+            </p>
+          </div>
+
+          <div style={{ marginTop: 'auto', paddingTop: 14, borderTop: '1px solid var(--line)', fontSize: 12.5, display: 'flex', flexWrap: 'wrap', gap: '4px 14px', flexShrink: 0 }}>
+            <a href="https://www.linkedin.com/in/alaina-griffiths" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ink)', textDecoration: 'none', borderBottom: '1px solid var(--accent)' }}>LinkedIn</a>
+            <span style={{ color: 'var(--line)' }}>/</span>
+            <a href="mailto:alainagriffiths01@gmail.com" style={{ color: 'var(--ink)', textDecoration: 'none', borderBottom: '1px solid var(--accent)' }}>alainagriffiths01@gmail.com</a>
+            <span style={{ color: 'var(--line)' }}>/</span>
+            <span style={{ color: 'var(--muted)' }}>Résumé on request</span>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  )
+}
+
+// ── WORK ──────────────────────────────────────────────────────────────────────
+
+function WorkCard({ num, title, desc, tags, github, demo, live, inProgress }) {
+  return (
+    <div style={{
+      display: 'flex', gap: 14, overflow: 'hidden',
+      background: inProgress ? 'rgba(139,115,85,.04)' : 'var(--paper2)',
+      border: inProgress ? '1.5px dashed var(--accent)' : '1px solid var(--line)',
+      borderRadius: 10, padding: 14,
+      boxShadow: inProgress ? 'none' : '0 4px 14px -10px rgba(60,50,38,.5)',
+    }}>
+      <ImgSlot/>
+      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginBottom: 5, flexWrap: 'wrap' }}>
+          <span style={{ fontSize: 12, color: 'var(--accent)', fontWeight: 600, fontFamily: "'Mulish',sans-serif", flexShrink: 0 }}>{num}</span>
+          {inProgress && (
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 10, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)', flexShrink: 0 }}>
+              <Dot glow="rgba(139,115,85,.18)"/>In Progress
+            </span>
+          )}
+          <h3 style={{ margin: 0, fontFamily: "'Mulish',sans-serif", fontWeight: 700, fontSize: 17, color: 'var(--ink)', lineHeight: 1.1 }}>{title}</h3>
+        </div>
+        <p style={{
+          margin: '0 0 6px', fontFamily: "'Mulish',sans-serif", fontWeight: 300,
+          fontSize: 12, lineHeight: 1.55, color: '#2a2520',
+          overflow: 'hidden', display: '-webkit-box',
+          WebkitLineClamp: 3, WebkitBoxOrient: 'vertical',
+        }}>{desc}</p>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginTop: 'auto' }}>
+          {tags.map(t => <Tag key={t} label={t}/>)}
+        </div>
+        {(github || demo || live) && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7, marginTop: 7 }}>
+            {live   && <Btn href={live}   label="Live Site"/>}
+            {demo   && <Btn href={demo}   label="Live Demo"/>}
+            {github && <Btn href={github} label="GitHub" filled/>}
           </div>
         )}
-      </AnimatePresence>
+      </div>
+    </div>
+  )
+}
 
-      {/* Page title */}
-      <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 text-center pointer-events-none">
-        <motion.h1
-          initial={{ opacity: 0, y: -16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.9 }}
-          className="font-bold drop-shadow-lg"
-          style={{ fontFamily: "'Caveat', cursive", fontSize: 'clamp(1.6rem,4vw,2.6rem)', color: '#68a8e8' }}
-        >
-          Alaina's Stack
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.8 }}
-          className="mt-2"
-          style={{
-            color: '#4878b0',
-            fontFamily: "'Caveat', cursive",
-            fontSize: 'clamp(1rem,2vw,1.3rem)',
-            background: 'rgba(210, 235, 255, 0.55)',
-            backdropFilter: 'blur(6px)',
-            WebkitBackdropFilter: 'blur(6px)',
-            borderRadius: '10px',
-            padding: '3px 16px',
-            display: 'inline-block',
-            border: '1px solid rgba(180,215,255,0.4)',
-          }}
-        >
-          Click a glowing object to explore a project
-        </motion.p>
+function WorkTab() {
+  const projects = [
+    { num: '01', title: 'Financial Analyst RAG Tool', desc: 'A retrieval-augmented research tool that surfaces what credible analysts are actually saying, so research starts from signal, not noise. Ask a question, get sourced answers pulled from real analyst coverage.', tags: ['Python', 'RAG', 'API Implementation'], github: 'https://github.com/alaina6236/rag-investor' },
+    { num: '02', title: 'Fridge Chef', desc: "A recipe app born from emailing myself grocery receipts and forgetting what I meant to cook. Track what's actually in your kitchen and turn it into something to make — no more guessing, no more waste.", tags: ['Claude Code', 'Python', 'APIs'], demo: 'https://fridge-chef-demo.vercel.app', github: 'https://github.com/alaina6236/fridge-chef' },
+    { num: '03', title: 'Better Planet', desc: 'A friend had a lovely small plant-business idea but no way to bring it online. I built the storefront that gave it a home on the web — design, build, and deploy.', tags: ['Vercel', 'GitHub', 'Web'], live: 'https://better-planet-inspo-site.vercel.app' },
+    { num: '04', title: 'Intake & Triage for Nonprofits', desc: 'A lightweight intake and triage workflow tool for small nonprofits — helping one person manage unstructured inbound requests, summarize context, and respond at scale without burning out.', tags: ['Claude API', 'Python'], inProgress: true },
+  ]
+  return (
+    <motion.div key="work" {...pageAnim} style={{ height: '100%', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+      <div style={{ flexShrink: 0, marginBottom: 12 }}>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 16, marginBottom: 6 }}>
+          <span style={{ fontFamily: "'Tangerine',cursive", fontWeight: 700, fontSize: 58, lineHeight: .7, color: 'var(--accent)' }}>Selected Work</span>
+          <span style={{ flex: 1, height: 1, background: 'var(--line)', alignSelf: 'center', display: 'block' }}/>
+        </div>
+        <p style={{ margin: 0, fontSize: 12.5, color: 'var(--muted)' }}>
+          Every project came from the intent to help others or to further my own knowledge. Built with{' '}
+          <span style={{ color: 'var(--ink)' }}>Claude Code, API implementation, GitHub &amp; Vercel.</span>
+        </p>
+      </div>
+      <div style={{
+        flex: 1, minHeight: 0,
+        display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '1fr 1fr', gap: 12,
+        overflow: 'hidden',
+      }}>
+        {projects.map(p => <WorkCard key={p.num} {...p}/>)}
+      </div>
+    </motion.div>
+  )
+}
+
+// ── CONTACT ───────────────────────────────────────────────────────────────────
+
+function ContactTab() {
+  return (
+    <motion.div key="contact" {...pageAnim} style={{ height: '100%', display: 'flex', gap: 0, alignItems: 'flex-start', overflow: 'hidden', position: 'relative' }}>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 11, letterSpacing: '.28em', textTransform: 'uppercase', color: 'var(--accent)', fontWeight: 600, marginBottom: 10 }}>
+          Let's build something
+        </div>
+        <h2 style={{ margin: '0 0 14px', fontFamily: "'Tangerine',cursive", fontWeight: 700, fontSize: 'clamp(68px,9vw,108px)', lineHeight: .82, color: 'var(--ink)' }}>
+          Get in touch
+        </h2>
+        <p style={{ margin: '0 0 22px', fontFamily: "'Mulish',sans-serif", fontStyle: 'italic', fontSize: 18, color: 'var(--muted)', maxWidth: '38ch', lineHeight: 1.5 }}>
+          Open to work and open to relocation, with a soft spot for San Francisco &amp; Chicago.
+        </p>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 30 }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 11, fontWeight: 700, letterSpacing: '.06em', padding: '7px 15px', borderRadius: 999, background: 'var(--ink)', color: 'var(--paper)' }}>
+            <Dot color="#9cc49a" glow="rgba(156,196,154,.25)"/>Open to Work
+          </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', fontSize: 11, fontWeight: 700, letterSpacing: '.06em', padding: '7px 15px', borderRadius: 999, border: '1.5px solid var(--ink)', color: 'var(--ink)' }}>
+            Open to Relocation
+          </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', fontSize: 11, fontWeight: 700, letterSpacing: '.06em', padding: '7px 15px', borderRadius: 999, border: '1.5px solid var(--line)', color: 'var(--muted)' }}>
+            SF · Chicago
+          </span>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', maxWidth: 500 }}>
+          {[
+            { label: 'Email', value: 'alainagriffiths01@gmail.com', href: 'mailto:alainagriffiths01@gmail.com' },
+            { label: 'LinkedIn', value: '/in/alaina-griffiths', href: 'https://www.linkedin.com/in/alaina-griffiths', external: true },
+          ].map(({ label, value, href, external }) => (
+            <a key={label} href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 20, padding: '14px 4px', borderBottom: '1px solid var(--line)', textDecoration: 'none', color: 'var(--ink)' }}>
+              <span style={{ fontSize: 10, letterSpacing: '.2em', textTransform: 'uppercase', color: 'var(--muted)', flexShrink: 0 }}>{label}</span>
+              <span style={{ fontFamily: "'Mulish',sans-serif", fontWeight: 300, fontSize: 20, color: '#2a2520' }}>{value}</span>
+            </a>
+          ))}
+          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 20, padding: '14px 4px', borderBottom: '1px solid var(--line)' }}>
+            <span style={{ fontSize: 10, letterSpacing: '.2em', textTransform: 'uppercase', color: 'var(--muted)', flexShrink: 0 }}>Résumé</span>
+            <span style={{ fontFamily: "'Mulish',sans-serif", fontWeight: 300, fontSize: 20, color: 'var(--muted)' }}>Available on request</span>
+          </div>
+        </div>
       </div>
 
-      {/* Bottom hint */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2.5, duration: 1 }}
-        className="absolute bottom-3 left-1/2 -translate-x-1/2 pointer-events-none z-10"
-      >
-        <p className="text-center" style={{ color: '#e9d5ff', fontFamily: "'Caveat', cursive", fontSize: 'clamp(1.1rem,2.2vw,1.4rem)', textShadow: '0 1px 6px rgba(0,0,0,0.6)' }}>
-          ✨ Hover over objects to see what's inside ✨
-        </p>
-      </motion.div>
+      {/* lily — top right */}
+      <Lily style={{ width: 168, flexShrink: 0, marginTop: -20, marginRight: -10, opacity: 0.86, transform: 'rotate(14deg)' }}/>
+    </motion.div>
+  )
+}
 
-      <AnimatePresence>
-        {selected && <ProjectCard project={PROJECTS[selected]} onClose={() => setSelected(null)} />}
-      </AnimatePresence>
+// ── ROOT ──────────────────────────────────────────────────────────────────────
+
+const TABS = [
+  { id: 'cover',   num: '00', label: 'Cover'   },
+  { id: 'about',   num: '01', label: 'About'   },
+  { id: 'work',    num: '02', label: 'Work'    },
+  { id: 'contact', num: '03', label: 'Contact' },
+]
+
+const CSS_VARS = {
+  '--ink':    '#211c18',
+  '--paper':  '#f6f1ea',
+  '--paper2': '#efe7da',
+  '--accent': '#8B7355',
+  '--muted':  '#8a7f70',
+  '--line':   '#ddd3c4',
+}
+
+export default function App() {
+  const [tab, setTab] = useState('cover')
+  return (
+    <div style={{
+      height: '100vh', width: '100%', overflow: 'hidden',
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      padding: '24px 24px 20px',
+      background: 'radial-gradient(120% 120% at 50% 18%, #d2cabb 0%, #c2b9a8 55%, #b3a994 100%)',
+      fontFamily: "'Mulish', system-ui, sans-serif",
+      boxSizing: 'border-box',
+    }}>
+      <div style={{ position: 'relative', width: '100%', maxWidth: 1180, height: '100%', display: 'flex', flexDirection: 'column' }}>
+
+        {/* tab strip */}
+        <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, paddingLeft: 46, flexShrink: 0, position: 'relative', zIndex: 5 }}>
+          {TABS.map(t => (
+            <button key={t.id} onClick={() => setTab(t.id)} style={{
+              fontFamily: "'Mulish',sans-serif", fontSize: 11, fontWeight: 700,
+              letterSpacing: '.16em', textTransform: 'uppercase',
+              border: 'none', cursor: 'pointer',
+              padding: '11px 22px 14px', borderRadius: '10px 10px 0 0',
+              transition: 'transform .25s ease, background .25s ease, color .25s ease',
+              background: tab === t.id ? '#f6f1ea' : '#cabfae',
+              color:      tab === t.id ? '#211c18' : '#7a6f60',
+              transform:  tab === t.id ? 'translateY(0)' : 'translateY(7px)',
+              boxShadow:  tab === t.id ? '0 -3px 10px -4px rgba(60,50,38,.25)' : 'none',
+            }}>
+              <span style={{ opacity: .5, fontWeight: 500, marginRight: 7 }}>{t.num}</span>{t.label}
+            </button>
+          ))}
+        </div>
+
+        {/* binder */}
+        <div style={{
+          ...CSS_VARS,
+          flex: 1, minHeight: 0,
+          position: 'relative', background: 'var(--paper)',
+          borderRadius: '4px 16px 16px 16px',
+          boxShadow: '0 30px 60px -20px rgba(60,50,38,.45), 0 10px 24px -12px rgba(60,50,38,.3)',
+          overflow: 'hidden',
+        }}>
+          {/* paper texture */}
+          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1, background: 'repeating-linear-gradient(0deg, rgba(120,100,70,.018) 0px, rgba(120,100,70,.018) 1px, transparent 1px, transparent 28px)' }}/>
+
+          {/* ring column */}
+          <div style={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: 46, zIndex: 2, background: 'linear-gradient(90deg, #e8dfce 0%, #f1e9da 70%, var(--paper) 100%)', borderRight: '1px solid var(--line)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 54 }}>
+            {[0,1,2].map(i => (
+              <div key={i} style={{ width: 18, height: 18, borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%, #fff, #b7ad99 70%, #8f846f)', boxShadow: 'inset 0 1px 2px rgba(255,255,255,.6), 0 1px 2px rgba(0,0,0,.25)' }}/>
+            ))}
+          </div>
+
+          {/* page content */}
+          <div style={{ position: 'relative', zIndex: 3, height: '100%', padding: '38px 48px 34px 88px', boxSizing: 'border-box', overflow: 'hidden' }}>
+            <AnimatePresence mode="wait">
+              {tab === 'cover'   && <CoverTab/>}
+              {tab === 'about'   && <AboutTab/>}
+              {tab === 'work'    && <WorkTab/>}
+              {tab === 'contact' && <ContactTab/>}
+            </AnimatePresence>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }
